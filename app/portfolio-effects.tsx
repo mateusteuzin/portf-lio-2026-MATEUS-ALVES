@@ -12,6 +12,7 @@ export default function PortfolioEffects() {
     const root = document.documentElement;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const compactViewport = window.matchMedia("(max-width: 900px)").matches;
     const revealTargets = Array.from(
       document.querySelectorAll<HTMLElement>(
         ".section-heading, .project, .github-banner, .service-card, .about-profile, .about-copy, .process-grid > div, .contact > *:not(.contact-grid)"
@@ -33,11 +34,12 @@ export default function PortfolioEffects() {
     };
 
     let observer: IntersectionObserver | undefined;
-    let navObserver: IntersectionObserver | undefined;
     const cardCleanups: Array<() => void> = [];
+    const navCleanups: Array<() => void> = [];
     let cursorFrame = 0;
+    let scrollFrame = 0;
 
-    if (!reducedMotion) {
+    if (!reducedMotion && !compactViewport) {
       revealTargets.forEach((element, index) => {
         element.classList.add("reveal-ready");
         element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
@@ -213,26 +215,49 @@ export default function PortfolioEffects() {
       });
     };
 
-    navObserver = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries.find((entry) => entry.isIntersecting);
-        if (visibleEntry) setCurrentSection(visibleEntry.target.id);
-      },
-      { rootMargin: "-28% 0px -62% 0px", threshold: 0 }
-    );
-    navSections.forEach((section) => navObserver?.observe(section));
-    setCurrentSection("inicio");
+    const updateCurrentSection = () => {
+      const marker = window.innerHeight * (compactViewport ? 0.38 : 0.34);
+      let currentSection = navSections[0]?.id ?? "inicio";
+
+      navSections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) {
+          currentSection = section.id;
+        }
+      });
+
+      setCurrentSection(currentSection);
+    };
+
+    const scheduleViewportUpdate = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        updateScroll();
+        updateCurrentSection();
+        scrollFrame = 0;
+      });
+    };
+
+    navLinks.forEach((link) => {
+      const handleNavigation = () => {
+        const targetId = link.getAttribute("href")?.slice(1);
+        if (targetId) setCurrentSection(targetId);
+      };
+      link.addEventListener("click", handleNavigation);
+      navCleanups.push(() => link.removeEventListener("click", handleNavigation));
+    });
 
     updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
+    updateCurrentSection();
+    window.addEventListener("scroll", scheduleViewportUpdate, { passive: true });
+    window.addEventListener("resize", scheduleViewportUpdate, { passive: true });
 
     return () => {
       observer?.disconnect();
-      navObserver?.disconnect();
       cardCleanups.forEach((cleanup) => cleanup());
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
+      navCleanups.forEach((cleanup) => cleanup());
+      window.cancelAnimationFrame(scrollFrame);
+      window.removeEventListener("scroll", scheduleViewportUpdate);
+      window.removeEventListener("resize", scheduleViewportUpdate);
       window.removeEventListener("pointermove", updatePointer);
     };
   }, []);

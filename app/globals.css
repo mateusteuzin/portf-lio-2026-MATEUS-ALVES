@@ -1991,11 +1991,18 @@ footer > p {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-behavior: auto;
+  }
+
   body {
     padding-bottom: 78px;
   }
 
   .site-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(6, 11, 20, 0.97);
     grid-template-columns: 1fr auto;
     height: 72px;
     padding: 0 22px;
@@ -2007,8 +2014,9 @@ footer > p {
 
   .mobile-dock {
     align-items: center;
-    backdrop-filter: blur(18px);
-    background: rgba(6, 11, 20, 0.88);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #07111d;
     border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 18px;
     bottom: 12px;
@@ -2034,7 +2042,13 @@ footer > p {
     font-size: 9px;
     gap: 3px;
     padding: 9px 6px;
-    transition: background 180ms ease, color 180ms ease;
+    touch-action: manipulation;
+    transition: background 120ms ease, color 120ms ease, transform 120ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-dock a:active {
+    transform: scale(0.96);
   }
 
   .mobile-dock a:hover,
@@ -2073,8 +2087,22 @@ footer > p {
   }
 
   .hero {
+    background:
+      radial-gradient(circle at 82% 20%, rgba(0, 168, 132, 0.2), transparent 28%),
+      linear-gradient(135deg, #060b14 0%, #071a24 100%);
     min-height: auto;
     padding: 120px 22px 25px;
+  }
+
+  .hero::before {
+    animation: none;
+    opacity: 0.34;
+  }
+
+  .hero::after,
+  .hero-orbit,
+  .hero-meteors {
+    display: none;
   }
 
   .hero h1 {
@@ -2085,11 +2113,28 @@ footer > p {
   }
 
   .hero-portrait-card {
+    animation: none;
     margin: 55px 0 0 auto;
     position: relative;
     right: auto;
     top: auto;
     width: min(72vw, 330px);
+  }
+
+  .magic-border::before,
+  .shimmer-button::after {
+    animation: none;
+  }
+
+  .magic-card::before {
+    display: none;
+  }
+
+  .reveal-ready {
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .hero-bottom {
