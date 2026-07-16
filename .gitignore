@@ -1,3 +1,5 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # dependencies
 /node_modules
 /.pnp
@@ -26,15 +28,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env files (can opt-in for committing if needed)
 .env*
 
-# hosting and build output
+# vercel
 .vercel
+
+# typescript
+next-env.d.ts
 /dist/
 /.wrangler/
 /outputs/
 /work/
-
-# typescript
-next-env.d.ts
