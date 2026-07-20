@@ -202,7 +202,7 @@ export default function PortfolioEffects() {
     );
     const navLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>(
-        '.desktop-nav a[href^="#"], .mobile-dock a[href^="#"], .section-rail a[href^="#"]'
+        '.desktop-nav a[href^="#"], .mobile-dock a[href^="#"], .section-rail a[href^="#"], .circle-link[href^="#"]'
       )
     );
 
@@ -238,9 +238,24 @@ export default function PortfolioEffects() {
     };
 
     navLinks.forEach((link) => {
-      const handleNavigation = () => {
+      const handleNavigation = (event: MouseEvent) => {
         const targetId = link.getAttribute("href")?.slice(1);
-        if (targetId) setCurrentSection(targetId);
+        if (!targetId) return;
+
+        setCurrentSection(targetId);
+
+        // Own the hero CTA navigation so an interrupted native smooth-scroll
+        // cannot leave the page feeling locked, especially on touch devices.
+        if (link.classList.contains("circle-link")) {
+          const target = document.getElementById(targetId);
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: compactViewport || reducedMotion ? "auto" : "smooth",
+            block: "start",
+          });
+          window.history.replaceState(null, "", `#${targetId}`);
+        }
       };
       link.addEventListener("click", handleNavigation);
       navCleanups.push(() => link.removeEventListener("click", handleNavigation));
