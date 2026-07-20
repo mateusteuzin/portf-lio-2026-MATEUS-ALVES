@@ -18,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -243,6 +244,34 @@ a {
   display: flex;
   flex-direction: column;
   line-height: 1.05;
+}
+
+.header-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+}
+
+.header-wordmark strong {
+  color: var(--white);
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 620;
+  letter-spacing: -0.06em;
+}
+
+.header-wordmark strong em {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.header-wordmark small {
+  color: #8fa39e;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  margin-top: 7px;
+  text-transform: uppercase;
 }
 
 .brand-copy strong {
@@ -530,6 +559,84 @@ a {
   overflow: hidden;
   padding: 142px 4.5vw 32px;
   position: relative;
+}
+
+.modern-background-shell,
+.modern-background-paths,
+.modern-pattern-stage {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.modern-background-shell {
+  color: rgba(56, 189, 248, 0.82);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.modern-background-paths {
+  background:
+    radial-gradient(circle at 68% 36%, rgba(56, 189, 248, 0.08), transparent 34%),
+    linear-gradient(to bottom, rgba(3, 7, 12, 0.04), rgba(3, 7, 12, 0.42));
+  mask-image: linear-gradient(to bottom, black 8%, rgba(0, 0, 0, 0.9) 68%, transparent 100%);
+  opacity: 0.7;
+}
+
+.modern-pattern-stage svg {
+  height: 100%;
+  width: 100%;
+}
+
+.pattern-switcher {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  pointer-events: auto;
+  position: absolute;
+  right: 4.5vw;
+  top: 104px;
+  z-index: 5;
+}
+
+.pattern-switcher button {
+  align-items: center;
+  appearance: none;
+  background: rgba(6, 11, 20, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #9fb3c9;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  height: 30px;
+  justify-content: center;
+  padding: 0;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  width: 30px;
+}
+
+.pattern-switcher button:hover,
+.pattern-switcher button:focus-visible,
+.pattern-switcher button.is-active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--accent);
+  color: var(--white);
+  outline: none;
+}
+
+.pattern-switcher button.is-active {
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+  transform: translateY(-2px);
+}
+
+#inicio,
+#projetos,
+#servicos,
+#sobre,
+#contato {
+  scroll-margin-top: 96px;
 }
 
 .hero::before {
@@ -2042,6 +2149,8 @@ footer > p {
     font-size: 9px;
     gap: 3px;
     padding: 9px 6px;
+    min-height: 52px;
+    position: relative;
     touch-action: manipulation;
     transition: background 120ms ease, color 120ms ease, transform 120ms ease;
     -webkit-tap-highlight-color: transparent;
@@ -2092,6 +2201,17 @@ footer > p {
       linear-gradient(135deg, #060b14 0%, #071a24 100%);
     min-height: auto;
     padding: 120px 22px 25px;
+  }
+
+  .pattern-switcher {
+    right: 22px;
+    top: 88px;
+  }
+
+  .pattern-switcher button {
+    background: rgba(6, 11, 20, 0.78);
+    height: 34px;
+    width: 34px;
   }
 
   .hero::before {
@@ -2470,6 +2590,15 @@ footer > p {
     width: 43px;
   }
 
+  .header-wordmark strong {
+    font-size: 20px;
+  }
+
+  .header-wordmark small {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+  }
+
   .header-cta {
     font-size: 10px;
     gap: 8px;
@@ -2479,6 +2608,16 @@ footer > p {
   .hero {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .pattern-switcher {
+    gap: 5px;
+    right: 16px;
+  }
+
+  .pattern-switcher button {
+    height: 32px;
+    width: 32px;
   }
 
   .hero h1 {

@@ -16,10 +16,31 @@ const githubPagesUrl =
   "https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(githubPagesUrl),
+  metadataBase: new URL(`${githubPagesUrl}/`),
   title: "Mateus Alves — Desenvolvimento Web & Dados",
   description:
     "Portfólio de Mateus Alves: landing pages, sites institucionais, dashboards e soluções com banco de dados.",
+  icons: {
+    icon: [
+      {
+        url: `${githubPagesUrl}/favicon-32.png`,
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: `${githubPagesUrl}/favicon-192.png`,
+        sizes: "192x192",
+        type: "image/png",
+      },
+    ],
+    apple: [
+      {
+        url: `${githubPagesUrl}/apple-touch-icon.png`,
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   openGraph: {
     title: "Mateus Alves — Web & Data",
     description: "Sites que posicionam marcas. Dados que simplificam decisões.",

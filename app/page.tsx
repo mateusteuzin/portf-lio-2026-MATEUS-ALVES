@@ -1,4 +1,6 @@
 import PortfolioEffects from "./portfolio-effects";
+import MobileDock from "./mobile-dock";
+import ModernBackgroundPaths from "@/components/ui/modern-background-paths";
 
 export const dynamic = "force-static";
 
@@ -134,14 +136,9 @@ export default function Home() {
       <PortfolioEffects />
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Mateus Alves — início">
-          <span className="brand-mark" aria-hidden="true">
-            <span className="logo-m">M</span>
-            <span className="logo-a">A</span>
-            <i />
-          </span>
-          <span className="brand-copy">
-            <strong>Mateus Alves</strong>
-            <small>Web & Data</small>
+          <span className="header-wordmark">
+            <strong><em>Mateus</em> Alves</strong>
+            <small>Web Design · Dados</small>
           </span>
         </a>
 
@@ -161,14 +158,10 @@ export default function Home() {
         </a>
       </header>
 
-      <nav className="mobile-dock" aria-label="Navegação rápida">
-        <a href="#projetos"><span>01</span>Projetos</a>
-        <a href="#servicos"><span>02</span>Serviços</a>
-        <a href="#sobre"><span>03</span>Sobre</a>
-        <a href="#contato"><span>04</span>Contato</a>
-      </nav>
+      <MobileDock />
 
       <section className="hero" id="inicio">
+        <ModernBackgroundPaths />
         <div className="hero-orbit" aria-hidden="true">
           <span />
         </div>
