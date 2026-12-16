@@ -4,14 +4,15 @@ Portfólio profissional de Mateus Alves, desenvolvedor web e analista de dados e
 
 ## Site publicado
 
-[Acessar o portfólio](https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES/)
+[Links e serviços](https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES/) · [Portfólio completo](https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES/portfolio/)
 
 ## Destaques
 
 - Design responsivo para computador, tablet e celular
 - Projetos reais com prévias visuais e links externos
-- Animações, cursor personalizado e navegação inteligente
-- Menu rápido acessível pelo atalho `Ctrl + K`
+- Filtros por serviço, galeria com zoom e capturas de tela em 4K
+- Demonstrações de agenda e cardápio sem reservas ou pedidos reais
+- Orçamento com mensagem pronta e editável no WhatsApp
 - Contato direto por WhatsApp, e-mail, GitHub e LinkedIn
 - Publicação automática pelo GitHub Pages
 
@@ -27,6 +28,10 @@ npm run dev
 ```
 
 Abra `http://127.0.0.1:5173/` no navegador.
+
+## Manutenção
+
+Os dados dos projetos ficam em `app/catalog.ts`. Cada item da galeria usa uma miniatura em `public/previas` e uma captura de 3840 × 2160 com o sufixo `-4k.webp`. Rode `npm test` para gerar e conferir a versão estática.
 
 ## Contato
 

@@ -1,87 +1,60 @@
 import assert from "node:assert/strict";
-import { access, readFile, readdir } from "node:fs/promises";
-import test from "node:test";
+import { readFile, readdir } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { test } from "node:test";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
-const templateRoot = new URL("../", import.meta.url);
-const previewRoot = new URL("../app/_sites-preview/", import.meta.url);
-
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
-}
-
-test("server-renders the starter loading skeleton", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
-  assert.match(html, /<title>Your site is taking shape<\/title>/i);
-  assert.match(html, /Codex is working/);
-  assert.match(html, /Your site is taking shape/);
-  assert.match(html, /Codex is building the first version/);
-  assert.match(html, /react-loading-skeleton/);
-  assert.match(html, /role="status"/);
+const base = "/portf-lio-2026-MATEUS-ALVES";
+execFileSync(process.execPath, ["./node_modules/vinext/dist/cli.js", "build"], {
+  env: { ...process.env, GITHUB_PAGES: "true", NEXT_PUBLIC_BASE_PATH: base },
+  stdio: "inherit",
 });
+const site = new URL("../dist/client/", import.meta.url);
+const html = (p) => readFile(new URL(p + "index.html", site), "utf8");
 
-test("keeps the loading skeleton scoped and disposable", async () => {
-  const [preview, css, page, layout, packageJson, files] = await Promise.all([
-    readFile(new URL("SkeletonPreview.tsx", previewRoot), "utf8"),
-    readFile(new URL("preview.css", previewRoot), "utf8"),
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
-    readdir(previewRoot),
-  ]);
-
-  assert.deepEqual(files.sort(), ["SkeletonPreview.tsx", "preview.css"]);
-  assert.match(preview, /from "react-loading-skeleton"/);
-  assert.match(preview, /baseColor="#eceae7"/);
-  assert.match(preview, /highlightColor="#f9f8f6"/);
-  assert.match(preview, /duration=\{2\.8\}/);
-  assert.match(preview, /sites-skeleton-search-placeholder/);
-  assert.match(packageJson, /"react-loading-skeleton": "3\.5\.0"/);
-
-  const shellIndex = preview.indexOf('className="sites-skeleton-shell"');
-  const statusIndex = preview.indexOf('className="sites-skeleton-status"');
-  assert.ok(shellIndex >= 0 && statusIndex > shellIndex);
-  assert.match(css, /position:\s*fixed/);
-  assert.match(css, /inset:\s*0/);
-  assert.match(css, /opacity:\s*0\.52/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.doesNotMatch(css, /#020617|canvas|pets|progress/i);
-  assert.doesNotMatch(
-    preview,
-    /loading-spinner|status-mark|status-progress|canvas|cookie|random/i,
-  );
-
-  assert.match(page, /export const metadata:\s*Metadata/);
-  assert.match(page, /"codex-preview": "development"/);
-  assert.match(page, /<SkeletonPreview \/>/);
-  assert.match(layout, /title:\s*"Starter Project"/);
-  assert.doesNotMatch(layout, /codex-preview|_sites-preview|themeColor|\bViewport\b/);
-  assert.doesNotMatch(css, /(^|\s)(html|body)\s*\{/m);
-
-  await assert.rejects(
-    access(new URL("public/_sites-preview", templateRoot)),
-  );
+test("bio points to the portfolio, services and prefilled WhatsApp", async () => {
+  const page = await html("");
+  for (const link of [
+    "./portfolio/",
+    "#agendamentos",
+    "#lojas",
+    "#landing-page",
+    "#institucional",
+    "#sistemas",
+    "#ideia",
+  ])
+    assert.ok(page.includes('href="' + link + '"'), link);
+  assert.ok(page.includes("https://wa.me/5588999592580?text="));
+  assert.ok(page.includes(base + "/inter.woff2"));
+  assert.ok(page.includes("mateus-profissional-v2.webp"));
+});
+test("gallery has a preview and a quote link for every entry", async () => {
+  const page = await html("portfolio/");
+  const cards = page.match(/<article[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(cards.length, 9);
+  for (const card of cards) {
+    assert.match(card, /href="#pedido-/);
+    assert.match(card, /src="\.\.\/previas\//);
+    assert.doesNotMatch(card, /-4k.webp/);
+  }
+  assert.ok(page.includes("https://passo-firme-ten.vercel.app/"));
+  assert.ok(page.includes("../acai/"));
+});
+test("4K images are 3840 by 2160 and have lightweight companions", async () => {
+  const previews = new URL("previas/", site);
+  const list = await readdir(previews);
+  const photos = list.filter((s) => s.endsWith("-4k.webp"));
+  assert.equal(photos.length, 10);
+  for (const photo of photos) {
+    const image = await readFile(new URL(photo, previews));
+    assert.equal(image.toString("ascii", 12, 16), "VP8 ");
+    assert.equal(image.readUInt16LE(26) & 0x3fff, 3840, photo);
+    assert.equal(image.readUInt16LE(28) & 0x3fff, 2160, photo);
+    assert.ok(list.includes(photo.replace("-4k", "")));
+  }
+});
+test("menu is a simulation linked to Mateus, without merchant checkout", async () => {
+  const menu = await html("acai/");
+  assert.ok(menu.includes("Cardápio de demonstração"));
+  assert.ok(menu.includes("../#pedido-acai"));
+  assert.ok(!menu.includes("wa.me"));
 });

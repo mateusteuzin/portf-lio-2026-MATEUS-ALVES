@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../favicon-32.png" />
+    <meta name="robots" content="noindex" />
+    <title>Açaí do Villa • Demonstração de cardápio por Mateus Alves</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url(../inter.woff2) format("woff2");
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #3d1333;
+        background: #fffaf4;
+        font:
+          16px/1.55 Inter,
+          Arial,
+          sans-serif;
+        --berry: #652055;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px max(5%, (100vw - 1160px)/2);
+        color: #fff4de;
+        background: #421237;
+        font-size: 14px;
+      }
+      header a {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      header a:hover {
+        text-decoration: underline;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7%;
+        align-items: center;
+        width: min(90%, 1140px);
+        margin: clamp(28px, 6vh, 90px) auto;
+      }
+      figure {
+        position: relative;
+        isolation: isolate;
+        margin: 0;
+        border-radius: 48% 48% 24px 24px;
+        background: #f5e5d4;
+        overflow: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: clamp(510px, 79vh, 730px);
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+      figure:before {
+        content: "";
+        z-index: -1;
+        position: absolute;
+        width: 80%;
+        height: 80%;
+        background: #fff8ef;
+        inset: 8% 10%;
+        border-radius: 50%;
+      }
+      ins {
+        position: absolute;
+        bottom: 6%;
+        right: 5%;
+        background: #ffc957;
+        color: #3d1333;
+        text-decoration: none;
+        border-radius: 50%;
+        width: 110px;
+        height: 110px;
+        transform: rotate(11deg);
+        display: grid;
+        place-content: center;
+        text-align: center;
+        font-weight: 800;
+        line-height: 1.15;
+        box-shadow: 0 3px 0 #3d1333;
+      }
+      ins b {
+        font-size: 1.8em;
+        letter-spacing: -0.08em;
+      }
+      small {
+        color: var(--berry);
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        font-size: 12px;
+      }
+      h1 {
+        font:
+          normal clamp(50px, 5vw, 78px)/0.99 Georgia,
+          serif;
+        letter-spacing: -0.065em;
+        margin: 12px 0 20px;
+      }
+      em {
+        color: #962663;
+      }
+      p {
+        color: #715262;
+        margin: 10px 0;
+      }
+      fieldset {
+        border: 0;
+        margin: 25px 0 0;
+        padding: 0;
+      }
+      legend {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+        padding: 0;
+      }
+      legend span {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .choices {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      label {
+        position: relative;
+        cursor: pointer;
+      }
+      input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      label span {
+        padding: 10px 15px;
+        border: 1px solid #dacacb;
+        background: #fff;
+        border-radius: 50px;
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      label input:checked + span {
+        background: var(--berry);
+        border-color: var(--berry);
+        color: white;
+      }
+      label input:focus-visible + span {
+        outline: 3px solid #dc8e11;
+        outline-offset: 3px;
+      }
+      #sizes label {
+        flex: 1;
+      }
+      #sizes span {
+        text-align: center;
+        font-weight: 750;
+        font-size: 16px;
+        padding: 13px 6px;
+        border-radius: 16px;
+      }
+      #sizes i {
+        display: block;
+        font-style: normal;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .summary {
+        margin-top: 30px;
+        border-top: 1px solid #e9d7d9;
+        padding-top: 20px;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      output {
+        font-size: 24px;
+        font-weight: 750;
+        letter-spacing: -0.06em;
+        display: block;
+        white-space: nowrap;
+      }
+      button,
+      .cta {
+        color: white;
+        background: #451337;
+        border: 0;
+        border-radius: 30px;
+        padding: 17px 25px;
+        cursor: pointer;
+        font:
+          700 16px/1.3 Inter,
+          Arial;
+        text-align: center;
+      }
+      button:hover,
+      .cta:hover {
+        background: #842661;
+      }
+      #note {
+        font-size: 13px;
+        min-height: 21px;
+      }
+      dialog {
+        max-width: min(90%, 440px);
+        padding: 32px;
+        background: #fffaf4;
+        color: inherit;
+        border: 0;
+        border-radius: 25px;
+      }
+      dialog::backdrop {
+        background: rgba(43, 9, 38, 0.7);
+      }
+      h2 {
+        font: normal 36px Georgia;
+        letter-spacing: -0.05em;
+        margin: 4px 0;
+      }
+      dialog button,
+      dialog a {
+        display: block;
+        width: 100%;
+        margin: 20px 0 0;
+      }
+      dialog button {
+        background: transparent;
+        color: inherit;
+        border: 1px solid #dacacb;
+        margin-top: 8px;
+      }
+      dialog button:hover {
+        background: #faebdf;
+      }
+      @media (max-width: 800px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          max-width: 520px;
+        }
+        figure {
+          width: 100%;
+          border-radius: 30px;
+        }
+        img {
+          height: 245px;
+        }
+        ins {
+          width: 80px;
+          height: 80px;
+          font-size: 12px;
+        }
+        header {
+          font-size: 12px;
+        }
+        .summary button {
+          padding: 15px;
+        }
+        h1 {
+          font-size: 46px;
+        }
+        legend {
+          font-size: 15px;
+        }
+        label span {
+          font-size: 13px;
+          padding: 9px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../portfolio/#projetos"
+        ><svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="m10 5-7 7 7 7M3 12h18" /></svg
+        >Voltar ao portfólio</a
+      ><strong>Cardápio de demonstração</strong>
+    </header>
+    <main>
+      <figure>
+        <img
+          src="./copo.jpg"
+          alt="Copo de açaí com camadas de creme, morangos, granola e banana"
+        /><ins>A partir de<b>R$ 14</b></ins>
+      </figure>
+      <section>
+        <small>AÇAÍ DO VILLA</small>
+        <h1>Monte <em>seu açaí.</em></h1>
+        <p>Escolha o tamanho e combine os seus sabores favoritos.</p>
+        <form>
+          <fieldset>
+            <legend>01. Tamanho do copo</legend>
+            <div class="choices" id="sizes">
+              <label
+                ><input type="radio" name="size" checked value="14" /><span
+                  >300 ml<i>R$ 14,00</i></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="size" value="18" /><span
+                  >400 ml<i>R$ 18,00</i></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="size" value="20" /><span
+                  >500 ml<i>R$ 20,00</i></span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>02. Base</legend>
+            <div class="choices">
+              <label
+                ><input
+                  type="radio"
+                  name="base"
+                  checked
+                  value="Açaí premium"
+                /><span>Açaí premium</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="base"
+                  value="Açaí com morango"
+                /><span>Com morango</span></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>03. Complementos <span id="count">· 0 de 3</span></legend>
+            <div class="choices" id="extras"></div>
+          </fieldset>
+          <div class="summary">
+            <div>Total simulado<output>R$ 14,00</output></div>
+            <button>Revisar pedido</button>
+          </div>
+          <p id="note" role="status">
+            Simulação gratuita. Nenhum pedido será enviado à loja.
+          </p>
+        </form>
+      </section>
+    </main>
+    <dialog aria-labelledby="summary-title">
+      <small>DEMONSTRAÇÃO</small>
+      <h2 id="summary-title">Seu copo</h2>
+      <p id="items"></p>
+      <p>Este é um exemplo de cardápio. Nenhum pedido foi enviado.</p>
+      <a href="../#pedido-acai" class="cta">Quero um site assim</a>
+      <button type="button">Alterar escolhas</button>
+    </dialog>
+    <script>
+      const select = (s) => document.querySelector(s),
+        form = select("form"),
+        modal = select("dialog");
+      for (const extra of [
+        "Morango",
+        "Banana",
+        "Granola",
+        "Leite em pó",
+        "Paçoca",
+        "Mel",
+      ]) {
+        const label = document.createElement("label"),
+          input = document.createElement("input"),
+          span = document.createElement("span");
+        input.type = "checkbox";
+        input.name = "extra";
+        input.value = extra;
+        span.textContent = extra;
+        label.append(input, span);
+        select("#extras").append(label);
+      }
+      function update(e) {
+        if (new FormData(form).getAll("extra").length > 3) {
+          e.target.checked = false;
+          select("#note").textContent =
+            "Limite de 3. Desmarque um complemento para trocar.";
+        } else
+          select("#note").textContent =
+            "Simulação gratuita. Nenhum pedido será enviado à loja.";
+        const data = new FormData(form);
+        select("#count").textContent =
+          "· " + data.getAll("extra").length + " de 3";
+        select("output").textContent = "R$ " + data.get("size") + ",00";
+      }
+      form.onchange = update;
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        select("#items").textContent = [
+          data.get("base"),
+          select("#sizes input:checked + span").firstChild.textContent,
+          data.getAll("extra").join(", "),
+          select("output").textContent,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        modal.showModal();
+      };
+      select("dialog button").onclick = () => modal.close();
+    </script>
+  </body>
+</html>

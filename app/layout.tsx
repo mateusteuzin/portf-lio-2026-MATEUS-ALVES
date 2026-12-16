@@ -1,16 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import globalStyles from "./globals.css?raw";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const githubPagesUrl =
   "https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES";
@@ -19,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${githubPagesUrl}/`),
   title: "Mateus Alves — Desenvolvimento Web & Dados",
   description:
-    "Portfólio de Mateus Alves: landing pages, sites institucionais, dashboards e soluções com banco de dados.",
+    "Conheça meus projetos, teste uma agenda online e peça um orçamento para seu site, loja ou sistema pelo WhatsApp.",
   icons: {
     icon: [
       {
@@ -43,7 +32,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Mateus Alves — Web & Data",
-    description: "Sites que posicionam marcas. Dados que simplificam decisões.",
+    description:
+      "Veja projetos, escolha seu tipo de site e peça um orçamento pelo WhatsApp.",
     type: "website",
     locale: "pt_BR",
     images: [
@@ -58,7 +48,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Mateus Alves — Web & Data",
-    description: "Sites que posicionam marcas. Dados que simplificam decisões.",
+    description:
+      "Veja projetos, escolha seu tipo de site e peça um orçamento pelo WhatsApp.",
     images: [`${githubPagesUrl}/og.webp`],
   },
 };
@@ -71,11 +62,35 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        <style dangerouslySetInnerHTML={{ __html: globalStyles }} />
+        {/* Register before the Vinext router. These static pages only use
+            history traversal within the same URL for native section hashes. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+          var page = location.pathname + location.search;
+          window.addEventListener('popstate', function (event) {
+            if (location.pathname + location.search === page) event.stopImmediatePropagation();
+          });
+        })();`,
+          }}
+        />
+        <link
+          rel="preload"
+          href={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/inter.woff2"}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: globalStyles.replaceAll(
+              "BASE_PATH",
+              process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+            ),
+          }}
+        />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
