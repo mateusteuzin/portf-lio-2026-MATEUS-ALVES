@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 export const metadata = {
   title: "Portfólio de Mateus Alves | Sites, agendamentos e lojas",
   description:
-    "Conheça meus projetos em 4K, teste os exemplos e peça um orçamento pelo WhatsApp.",
+    "Veja sites de agendamento, lojas e cardápios online para lanchonetes e hamburguerias, com pedidos, controle de estoque, vendas e caixa.",
 };
 export default function Portfolio() {
   return <Studio portfolio />;

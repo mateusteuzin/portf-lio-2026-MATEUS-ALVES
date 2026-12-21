@@ -27,7 +27,6 @@ import { services, projects, social, whatsapp, type Project } from "./catalog";
 type Service = (typeof services)[number];
 const asset = (base: string, id: string, large = false) =>
   base + "previas/" + id + (large ? "-4k" : "") + ".webp";
-const visit = (p: Project, base: string) => (p.demo ? base + p.url : p.url);
 const external = { target: "_blank", rel: "noopener noreferrer" };
 function Mark() {
   return (
@@ -182,7 +181,7 @@ function Bio() {
             </span>
           </div>
           <div className="fan" aria-hidden="true">
-            {["wind", "melanina", "passodetalhe"].map((id) => (
+            {["wind", "acai", "passodetalhe"].map((id) => (
               <img key={id} src={asset("./", id)} alt="" />
             ))}
           </div>
@@ -241,8 +240,8 @@ function Card({
           </button>
         )}
         <div className="actions">
-          <a href={visit(item, base)} {...external}>
-            {item.demo ? "Testar demo" : "Abrir site"} <ExternalLink />
+          <a href={item.url} {...external}>
+            {item.action ?? "Abrir site"} <ExternalLink />
           </a>
           <a className="similar" href={"#pedido-" + item.id + ref}>
             Quero um assim
@@ -342,8 +341,9 @@ function Portfolio({ base, show }: { base: string; show: ViewShot }) {
             <h2>Sou Mateus Alves.</h2>
             <p>
               Sou desenvolvedor web e analista de dados em formação, de Itarema,
-              no Ceará. Crio sites, lojas e sistemas que facilitam o trabalho de
-              quem empreende.
+              no Ceará. Crio sites de agendamento, lojas e cardápios online para
+              lanchonetes, hamburguerias e açaiterias. Também desenvolvo sistemas
+              para receber pedidos e controlar estoque, vendas e caixa.
             </p>
             <p>
               Uso TypeScript, React, SQL, PostgreSQL, Supabase, Python e Power
@@ -570,16 +570,26 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
     [extra, setExtra] = useState(""),
     [chosen, setChosen] = useState<string[]>([]),
     [copied, setCopied] = useState(false);
+  const features =
+    project?.id === "acai"
+      ? [
+          "Cardápio online",
+          "Entrega e retirada",
+          "Controle de estoque",
+          "Controle de vendas",
+          "Controle de caixa",
+        ]
+      : service.features;
   const info =
     project?.id === "acai"
-      ? "um cardápio digital"
+      ? "um sistema de pedidos online"
       : project?.id === "passo"
         ? "uma loja online"
         : (
             {
               agendamentos: "um site de agendamentos",
               "landing-page": "uma landing page",
-              lojas: "uma loja ou um cardápio digital",
+              lojas: "uma loja ou um cardápio para receber pedidos online",
               institucional: "um site institucional",
               sistemas: "um sistema ou dashboard",
               ideia: "um projeto personalizado",
@@ -621,17 +631,21 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
       <label className="field">
         Seu negócio <small>(opcional)</small>
         <input
-          placeholder="Ex. Barbearia em Fortaleza"
+          placeholder={
+            service.id === "lojas" || project?.id === "acai"
+              ? "Ex. Hamburgueria em Itarema"
+              : "Ex. Barbearia em Fortaleza"
+          }
           value={business}
           maxLength={72}
           onChange={(e) => setBusiness(e.target.value)}
         />
       </label>
-      {service.features.length > 0 && (
+      {features.length > 0 && (
         <fieldset>
           <legend>O que gostaria de incluir?</legend>
           <div className="choices">
-            {service.features.map((t) => (
+            {features.map((t) => (
               <button
                 key={t}
                 aria-pressed={chosen.includes(t)}

@@ -28,13 +28,22 @@ export const services = [
   },
   {
     id: "lojas",
-    name: "Loja ou cardápio digital",
+    name: "Lojas e cardápios online",
     title: "Lojas e cardápios",
     icon: ShoppingBag,
-    desc: "Catálogo, sacola e pedidos pelo WhatsApp",
+    desc: "Pedidos online para lanchonetes, hamburguerias e açaiterias",
     example:
-      "Deixe o cliente escolher produtos, personalizar o pedido e revisar a sacola.",
-    features: ["Catálogo com filtros", "Carrinho", "Pedidos no WhatsApp"],
+      "Receba pedidos pelo seu próprio site. O cliente escolhe os produtos, personaliza os itens e decide entre entrega e retirada. Sua equipe acompanha as vendas, o estoque e o caixa.",
+    features: [
+      "Catálogo com filtros",
+      "Carrinho",
+      "Pedidos online",
+      "Pedidos no WhatsApp",
+      "Entrega e retirada",
+      "Controle de estoque",
+      "Controle de vendas",
+      "Controle de caixa",
+    ],
   },
   {
     id: "institucional",
@@ -51,9 +60,12 @@ export const services = [
     name: "Sistemas e dashboards",
     title: "Sistemas",
     icon: Database,
-    desc: "Painéis, dados e automações",
-    example: "Organize sua operação com um sistema para sua equipe.",
+    desc: "Gestão de estoque, vendas e caixa",
+    example: "Acompanhe os pedidos, confira as vendas e controle o estoque e o caixa em um painel para sua equipe.",
     features: [
+      "Controle de estoque",
+      "Controle de vendas",
+      "Controle de caixa",
       "Painel de indicadores",
       "Controle de acesso",
       "Integração de dados",
@@ -77,9 +89,19 @@ export type Project = {
   description: string;
   areas: string[];
   detail?: string;
-  demo?: boolean;
+  action?: string;
 };
 export const projects: Project[] = [
+  {
+    id: "acai",
+    name: "Açaí do Villa",
+    tag: "Pedidos online e gestão",
+    url: "https://acaidovilla.online/",
+    areas: ["lojas", "sistemas"],
+    action: "Ver cardápio",
+    description:
+      "O cliente monta o pedido online e escolhe entrega ou retirada. No painel, a equipe controla o estoque, as vendas e o caixa.",
+  },
   {
     id: "passo",
     name: "Passo Firme",
@@ -98,16 +120,6 @@ export const projects: Project[] = [
     areas: ["agendamentos", "institucional"],
     description:
       "Compare os serviços de bronzeamento, confira os valores e veja como escolher um horário.",
-  },
-  {
-    id: "acai",
-    name: "Açaí do Villa",
-    tag: "Cardápio · Demonstração",
-    url: "acai/",
-    areas: ["lojas"],
-    demo: true,
-    description:
-      "Monte um açaí, escolha os complementos e confira o total em uma simulação de pedido.",
   },
   {
     id: "corta",

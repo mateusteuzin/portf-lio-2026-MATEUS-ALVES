@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${githubPagesUrl}/`),
   title: "Mateus Alves — Desenvolvimento Web & Dados",
   description:
-    "Conheça meus projetos, teste uma agenda online e peça um orçamento para seu site, loja ou sistema pelo WhatsApp.",
+    "Crio sites, lojas e cardápios online para receber pedidos, além de sistemas para gerenciar estoque, vendas e caixa.",
   icons: {
     icon: [
       {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mateus Alves — Web & Data",
     description:
-      "Veja projetos, escolha seu tipo de site e peça um orçamento pelo WhatsApp.",
+      "Sites, agendamentos, lojas e cardápios para pedidos online. Peça um orçamento pelo WhatsApp.",
     type: "website",
     locale: "pt_BR",
     images: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mateus Alves — Web & Data",
     description:
-      "Veja projetos, escolha seu tipo de site e peça um orçamento pelo WhatsApp.",
+      "Sites, agendamentos, lojas e cardápios para pedidos online. Peça um orçamento pelo WhatsApp.",
     images: [`${githubPagesUrl}/og.webp`],
   },
 };

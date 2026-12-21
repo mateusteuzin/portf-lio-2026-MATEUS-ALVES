@@ -11,7 +11,8 @@ Portfólio profissional de Mateus Alves, desenvolvedor web e analista de dados e
 - Design responsivo para computador, tablet e celular
 - Projetos reais com prévias visuais e links externos
 - Filtros por serviço, galeria com zoom e capturas de tela em 4K
-- Demonstrações de agenda e cardápio sem reservas ou pedidos reais
+- Demonstração de agenda sem reservas reais
+- [Açaí do Villa](https://acaidovilla.online/) com pedidos online e gestão de estoque, vendas e caixa
 - Orçamento com mensagem pronta e editável no WhatsApp
 - Contato direto por WhatsApp, e-mail, GitHub e LinkedIn
 - Publicação automática pelo GitHub Pages

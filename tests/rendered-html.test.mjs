@@ -37,7 +37,16 @@ test("gallery has a preview and a quote link for every entry", async () => {
     assert.doesNotMatch(card, /-4k.webp/);
   }
   assert.ok(page.includes("https://passo-firme-ten.vercel.app/"));
-  assert.ok(page.includes("../acai/"));
+  const villa = cards.find((card) => card.includes("Açaí do Villa"));
+  assert.ok(villa);
+  assert.ok(villa.includes('href="https://acaidovilla.online/"'));
+  assert.match(villa, /Pedidos online e gestão/);
+  assert.match(villa, /estoque, as vendas e o caixa/);
+  assert.doesNotMatch(villa, /Demonstração|Testar demo|\.\.\/acai\//);
+  for (const content of [page, await html("")]) {
+    assert.match(content, /Lojas e cardápios online/);
+    assert.match(content, /lanchonetes, hamburguerias e açaiterias/);
+  }
 });
 test("4K images are 3840 by 2160 and have lightweight companions", async () => {
   const previews = new URL("previas/", site);
@@ -52,9 +61,9 @@ test("4K images are 3840 by 2160 and have lightweight companions", async () => {
     assert.ok(list.includes(photo.replace("-4k", "")));
   }
 });
-test("menu is a simulation linked to Mateus, without merchant checkout", async () => {
+test("old menu link leads to the official store", async () => {
   const menu = await html("acai/");
-  assert.ok(menu.includes("Cardápio de demonstração"));
-  assert.ok(menu.includes("../#pedido-acai"));
-  assert.ok(!menu.includes("wa.me"));
+  assert.ok(menu.includes('content="0;url=https://acaidovilla.online/"'));
+  assert.ok(menu.includes('href="https://acaidovilla.online/"'));
+  assert.ok(!menu.includes("demonstração"));
 });
