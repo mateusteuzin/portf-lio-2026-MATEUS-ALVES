@@ -227,7 +227,7 @@ function Card({
           </>
         ) : (
           <img
-            src={asset(base, item.id)}
+            src={asset(base, item.desktopPreview ?? item.id)}
             width="840"
             height="473"
             loading="lazy"
@@ -474,7 +474,8 @@ function Gallery({
   const mobileId = project.id + "-celular";
   const mobile = project.mobile && id === mobileId;
   const phone = menuPreview || mobile;
-  const desktop = asset(base, mobile ? project.id : id, true);
+  const desktopId = id === project.id || mobile ? (project.desktopPreview ?? project.id) : id;
+  const desktop = asset(base, desktopId, true);
   const url = phone ? asset(base, menuPreview ? screen.id : mobileId) : desktop;
   const alt = menuPreview ? screen.alt : "Tela de " + project.name + (mobile ? " no celular" : "");
   return (

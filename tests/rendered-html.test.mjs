@@ -40,7 +40,9 @@ test("gallery has a preview and a quote link for every entry", async () => {
   const kauanne = cards.find((card) => card.includes("Kauanne Pontes"));
   assert.ok(kauanne);
   assert.match(kauanne, /Ampliar Kauanne Pontes em 4K e no celular/);
-  assert.ok(kauanne.includes("../previas/kauanne.webp"));
+  assert.ok(kauanne.includes("../previas/kauanne-duplex.webp"));
+  assert.ok(!kauanne.includes("../previas/kauanne.webp"));
+  await readFile(new URL("previas/kauanne-duplex-4k.webp", site));
   assert.ok(kauanne.includes("../previas/kauanne-mini.webp"));
   assert.ok(!kauanne.includes("../previas/kauanne-celular.webp"));
   const mobile = await readFile(new URL("previas/kauanne-celular.webp", site));

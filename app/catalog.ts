@@ -90,6 +90,7 @@ export type Project = {
   areas: string[];
   detail?: string;
   mobile?: boolean;
+  desktopPreview?: string;
   action?: string;
 };
 export const projects: Project[] = [
@@ -142,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     id: "kauanne",
+    desktopPreview: "kauanne-duplex",
     mobile: true,
     name: "Kauanne Pontes",
     tag: "Portfólio de engenharia",
