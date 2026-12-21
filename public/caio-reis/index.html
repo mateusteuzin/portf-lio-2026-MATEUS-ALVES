@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="robots" content="noindex">
+<meta name="description" content="Caio Reis, personal trainer em São Paulo. Treino de força e hipertrofia com acompanhamento presencial ou online. Projeto fictício de portfólio.">
+<title>Caio Reis — Personal Trainer</title>
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="preload" as="font" crossorigin href="assets/anton.woff" type="font/woff">
+<link rel="preload" as="font" crossorigin href="assets/sans.woff" type="font/woff">
+<link rel="stylesheet" href="estilo.css?v=4">
+<script defer src="site.js?v=4"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="up" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+ <symbol id="chevrons" viewBox="0 0 32 16"><path d="m10 2-6 6 6 6m12-12 6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="header">
+ <a href="#inicio" aria-label="Caio Reis, início" class="brand"><img src="marca.svg" alt="CR" width="75" height="38"></a>
+ <nav id="menu" aria-label="Principal">
+  <a class="active" href="#inicio">Início</a>
+  <a href="#sobre">Sobre mim</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#planos">Planos</a>
+  <a href="#duvidas">Dúvidas</a>
+ </nav>
+ <a class="btn outline" href="https://wa.me/5588999592580?text=Oi%2C%20Mateus!%20Vi%20o%20modelo%20do%20Caio%20Reis%20e%20quero%20um%20site%20para%20personal%20trainer%20com%20a%20minha%20marca.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener noreferrer" aria-label="Pedir ao Mateus um site como este pelo WhatsApp">Quero um site assim <svg><use href="#up"/></svg></a>
+ <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+<main id="conteudo">
+<section id="inicio" class="hero">
+ <div class="stage">
+  <div id="frames"><img fetchpriority="high" src="assets/caio-1920.webp" srcset="assets/caio-960.webp 640w,assets/caio-1920.webp 1280w,assets/caio-3840.webp 2560w" sizes="(max-width: 760px) 112vw, 65vw" alt="Retrato ilustrativo do personal com halteres na academia" class="portrait"></div>
+ </div>
+ <div class="hero-copy">
+  <div class="kicker"><i class="slashes"></i> Personal trainer · Demo</div>
+  <h1 aria-label="Caio Reis"><span><b>Caio</b></span> <span><b>Reis</b></span></h1>
+  <p>Treino de força e hipertrofia sob medida.<br>Presencial em São Paulo e online.</p>
+  <div class="actions">
+   <a class="btn fill" href="#planos">Ver planos <svg><use href="#up"/></svg></a>
+   <button class="play" data-film><span><svg viewBox="0 0 16 16"><path d="M4 1.5 15 8 4 14.5Z"/></svg></span>Ver vídeo</button>
+  </div>
+ </div>
+ <svg class="sign" aria-hidden="true" viewBox="0 0 320 130">
+  <path pathLength="1" d="M90 48C129 3 99 1 57 25 10 52-12 90 30 88 61 86 125 42 111 47 99 51 80 74 90 74 96 74 117 47 111 54 99 73 113 66 128 53 116 68 127 65 142 52 153 42 132 57 136 62 139 66 151 53 149 48 146 42 140 61 170 48M134 43l4-5"/>
+  <path pathLength="1" d="M174 93Q210 42 226 23M167 61C192 13 328-12 250 28 229 40 166 48 198 51 224 53 258 88 300 89M222 59C256 33 228 37 225 56 224 65 249 53 257 42 239 63 257 53 273 40 299 21 264 33 274 44 282 55 261 54 265 49M262 33l5-6M74 109Q161 79 259 76"/>
+ </svg>
+ <div class="hero-foot">
+  <a class="scroll-link" href="#sobre"><svg><use href="#arrow"/></svg>Role para explorar</a>
+  <div class="slide-nav">
+   <div class="count"><span id="index">01</span><div class="track"><i></i></div>03</div>
+   <button class="round prev" aria-label="Foto anterior"><svg><use href="#arrow"/></svg></button>
+   <button class="round next" aria-label="Próxima foto"><svg><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="sobre" class="light space">
+ <div class="about-photo reveal">
+  <img loading="lazy" src="assets/caio-1920.webp" srcset="assets/caio-960.webp 640w,assets/caio-1920.webp 1280w,assets/caio-3840.webp 2560w" sizes="(max-width:760px) 90vw, 42vw" alt="Modelo que representa o treinador Caio Reis, segurando dois halteres">
+  <span>São Paulo, SP</span>
+ </div>
+ <div class="about-copy">
+  <div class="kicker reveal"><i class="slashes"></i>Sobre mim</div>
+  <h2 class="reveal">Eu sou o<br><em>Caio Reis.</em></h2>
+  <div class="reveal">
+   <p>Sou personal trainer em São Paulo. Trabalho com quem está começando na musculação e com quem já treina há anos, mas parou de evoluir.</p>
+   <p>Se você tem três dias livres e 45 minutos por treino, é com isso que a gente vai trabalhar. Toda semana, reviso suas cargas e sua execução pra decidir o próximo passo.</p>
+   <div class="cref"><strong>CREF</strong><span>Perfil fictício · Sem registro profissional</span></div>
+   <button class="text-action contact">Começar avaliação <svg><use href="#up"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="resultados" class="space">
+ <div class="kicker reveal"><i class="slashes"></i> Transformações reais</div>
+ <div class="section-line reveal"><h2>Antes e <em>depois.</em></h2>
+  <div class="slide-nav">
+   <button class="round prev" aria-label="Caso anterior"><svg><use href="#arrow"/></svg></button>
+   <button class="round next" aria-label="Próximo caso"><svg><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+ <div class="result-layout reveal">
+  <div class="comparison-stage"><div id="compare" style="--split:50%">
+   <div class="photos"></div>
+   <div class="tags"><span>Antes</span><span>Depois</span></div>
+   <div class="divider"><span><svg><use href="#chevrons"/></svg></span></div>
+   <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Comparar as fotos de antes e depois">
+  </div></div>
+  <div class="case">
+   <div aria-live="polite" id="case-details"></div>
+   <p class="drag-hint">Arraste a divisória para comparar as fotos.</p>
+   <div class="compare-tools" role="group" aria-label="Modo de comparação"><button data-split="100">Antes</button><button data-split="50" aria-pressed="true">Comparar</button><button data-split="0">Depois</button><button data-split="dual">Lado a lado</button></div>
+   <p class="note">Histórias públicas usadas como referência. As pessoas retratadas não são alunas de Caio Reis, personagem fictício.</p>
+  </div>
+ </div>
+</section>
+<section id="planos" class="space light">
+ <div class="kicker reveal"><i class="slashes"></i> Planos de treino</div>
+ <div class="section-line reveal"><h2>Como você<br>quer <em>treinar?</em></h2>
+  <div class="period" role="group" aria-label="Duração do plano"><button aria-pressed="true" data-term="1">Mensal</button><button data-term="3" aria-pressed="false">Trimestral <span>−10%</span></button></div>
+ </div>
+ <div id="offers" class="reveal"></div>
+ <p class="smallprint">Valores ilustrativos. Os treinos presenciais acontecem em São Paulo, capital. A mensalidade da academia é à parte.</p>
+</section>
+<div class="lower">
+ <div class="motion-band"><img loading="lazy" alt="Atleta ajustando a pegada na barra de levantamento terra" src="assets/barra-1920.webp" srcset="assets/barra-960.webp 960w,assets/barra-1920.webp 1920w,assets/barra-3840.webp 3840w" sizes="100vw">
+ <button type="button" class="play" data-film><span><svg viewBox="0 0 16 16"><path d="M4 1.5 15 8 4 14.5Z"/></svg></span>Ver treino · 00:18</button>
+ </div>
+ <section id="duvidas" class="space">
+  <div class="reveal"><div class="kicker"><i class="slashes"></i>Perguntas frequentes</div><h2>Dúvidas<span>.</span></h2></div>
+  <div class="faq reveal">
+   <details><summary>Posso começar mesmo sem experiência?</summary><p>Sim. A primeira conversa serve pra conhecer sua rotina, entender o que você já consegue fazer e escolher exercícios que caibam no seu dia.</p></details>
+   <details><summary>Como funciona o acompanhamento online?</summary><p>Você recebe uma ficha de treino e registra as cargas de cada sessão. Uma vez por semana, revisamos os registros e os vídeos de execução que você enviou.</p></details>
+   <details><summary>Preciso treinar em uma academia?</summary><p>No online, dá pra usar os equipamentos que você tem em casa ou no condomínio. Para os encontros presenciais, combinamos uma academia em São Paulo que permita a entrada de personal externo.</p></details>
+   <details><summary>Qual é a diferença entre os planos?</summary><p>O online inclui ficha e revisão semanal a distância. O híbrido acrescenta dois encontros presenciais por mês. No presencial, são oito sessões individuais por mês.</p></details>
+   <details><summary>Como funciona o plano trimestral?</summary><p>São três meses de acompanhamento, com 10% de desconto sobre a soma das três mensalidades. Ao escolher a opção trimestral, você vê o valor total e o equivalente por mês.</p></details>
+  </div>
+ </section>
+</div>
+</main>
+<footer>
+ <div class="footer-title reveal"><h2>Bora treinar?</h2><button class="btn contact">Começar avaliação <svg><use href="#up"/></svg></button></div>
+ <div class="foot"><a href="#inicio" aria-label="Caio Reis, início"><img src="marca.svg" width="64" height="32" alt="CR"></a><span>Caio Reis · Perfil fictício para portfólio</span><button id="credits">Créditos</button><a href="#inicio">Voltar ao topo ↑</a></div>
+</footer>
+<dialog id="film" aria-label="Vídeo de treino">
+ <button class="close round" aria-label="Fechar vídeo"><svg><use href="#close"/></svg></button>
+ <video controls playsinline preload="none" src="assets/treino.mp4" poster="assets/barra-960.webp" aria-label="Montagem de treinos de força, com música instrumental e sem falas"></video>
+</dialog>
+<dialog id="lead" aria-labelledby="lead-title" class="panel">
+ <button class="round close" aria-label="Fechar"><svg><use href="#close"/></svg></button>
+ <div class="kicker"><i class="slashes"></i>Avaliação inicial <span id="step-count"></span></div>
+ <div class="progress" aria-hidden="true"><i></i></div>
+ <h2 id="lead-title" tabindex="-1">Seu objetivo.</h2>
+ <form id="brief" autocomplete="off">
+  <div class="step" data-title="Seu objetivo.">
+   <label for="first-name">Como você gosta de ser chamado? <small>Opcional</small></label>
+   <input id="first-name" name="firstName" maxlength="50" placeholder="Nome ou apelido">
+   <label for="objective">Qual é o seu principal objetivo?</label>
+   <select name="objective" id="objective" required>
+    <option value="">Selecione um objetivo</option><option>Emagrecer</option><option>Ganhar massa muscular</option><option>Ganhar força</option><option>Melhorar o condicionamento</option><option>Voltar a treinar</option><option>Aprender a treinar</option><option>Outro objetivo</option>
+   </select>
+   <div id="kg-field" hidden>
+    <label for="kg-target"><span></span> <small>Opcional</small></label>
+    <input id="kg-target" name="target" inputmode="decimal" placeholder="Em kg, se já tiver uma meta" maxlength="6">
+   </div>
+   <label for="goal">O que você quer conseguir e em quanto tempo? <small>Opcional</small></label>
+   <textarea id="goal" name="goal" rows="2" placeholder="Ex. Correr 5 km em três meses" maxlength="320"></textarea>
+   <label for="offer">Que tipo de acompanhamento você procura?</label>
+   <select id="offer" name="offer"></select>
+  </div>
+  <div class="step" data-title="Sobre você." hidden>
+   <p class="intro">As medidas são opcionais. Você pode conversar sobre elas diretamente com o personal.</p>
+   <div class="measures">
+    <label>Idade (anos)<input name="age" id="age" type="number" inputmode="numeric" min="1" max="120" placeholder="Ex. 29"></label>
+    <label>Altura (cm)<input name="height" id="height" inputmode="decimal" placeholder="Ex. 172" maxlength="6"></label>
+    <label>Peso (kg)<input name="weight" id="weight" inputmode="decimal" placeholder="Ex. 78,5" maxlength="6"></label>
+   </div>
+   <label for="experience">Qual é a sua experiência com musculação?</label>
+   <select name="experience" id="experience" required><option value="">Selecione uma opção</option><option>Nunca treinei</option><option>Estou voltando após uma pausa</option><option>Treino há menos de 6 meses</option><option>Treino há 6 a 12 meses</option><option>Treino há 1 a 3 anos</option><option>Treino há mais de 3 anos</option></select>
+   <label for="activities">Que atividades você pratica hoje? <small>Opcional</small></label>
+   <input id="activities" name="activities" maxlength="180" placeholder="Ex. Caminhada duas vezes por semana">
+   <label for="sleep">Quantas horas você costuma dormir? <small>Opcional</small></label>
+   <select id="sleep" name="sleep"><option value="">Prefiro não informar</option><option>Menos de 5 horas</option><option>5 a 6 horas</option><option>7 a 8 horas</option><option>9 horas ou mais</option><option>Varia muito</option></select>
+  </div>
+  <div class="step" data-title="Sua rotina." hidden>
+   <fieldset><legend>Quantos dias por semana você pode treinar?</legend><div id="frequency"></div></fieldset>
+   <label for="duration">Quanto tempo tem para cada treino?</label>
+   <select id="duration" name="duration" required><option value="">Selecione a duração</option><option>Até 20 minutos</option><option>30 minutos</option><option>45 minutos</option><option>1 hora</option><option>Mais de 1 hora</option><option>Depende do dia</option></select>
+   <label for="place">Onde pretende treinar?</label>
+   <select id="place" name="place" required><option value="">Escolha o local</option><option>Academia</option><option>Em casa</option><option>Academia do condomínio</option><option>Ao ar livre</option><option>Em mais de um local</option><option>Ainda não decidi</option></select>
+   <label for="schedule">Qual horário funciona melhor? <small>Opcional</small></label>
+   <select id="schedule" name="schedule"><option value="">Sem preferência</option><option>Manhã</option><option>Almoço</option><option>Tarde</option><option>Noite</option><option>Horários alternados</option></select>
+   <label for="obstacles">O que mais dificulta manter a rotina? <small>Opcional</small></label>
+   <input id="obstacles" name="obstacles" maxlength="180" placeholder="Ex. Trabalho por turnos, falta de tempo">
+  </div>
+  <div class="step" data-title="Cuidados no treino." hidden>
+   <p class="intro">Esta etapa é opcional. Se preferir, deixe os detalhes de saúde para uma conversa privada.</p>
+   <label for="pain">Alguma dor ou lesão limita seus movimentos?</label>
+   <select id="pain" name="pain"><option value="">Prefiro conversar pessoalmente</option><option>Sim</option><option>Não</option><option>Não tenho certeza</option></select>
+   <label for="restriction">Recebeu orientação médica para adaptar ou evitar algum exercício?</label>
+   <select id="restriction" name="restriction"><option value="">Prefiro conversar pessoalmente</option><option>Sim</option><option>Não</option><option>Preciso confirmar</option></select>
+   <label for="adapt">Há movimentos que devemos adaptar?</label>
+   <textarea id="adapt" name="adapt" rows="2" maxlength="300" placeholder="Ex. Evitar saltos e exercícios de impacto"></textarea>
+   <label for="likes">Que exercícios você gosta de fazer ou prefere evitar?</label>
+   <input id="likes" name="likes" maxlength="200" placeholder="Ex. Gosto de bicicleta e treinos com halteres">
+   <label class="consent"><input type="checkbox" name="includeHealth">Incluir as respostas sobre dor, orientações médicas e adaptações na mensagem.</label>
+  </div>
+  <div class="step-actions">
+   <button type="button" id="prev-step" class="round" aria-label="Voltar uma etapa"><svg><use href="#arrow"/></svg></button>
+   <button type="submit" class="btn fill"><span>Continuar</span> <svg><use href="#arrow"/></svg></button>
+  </div>
+ </form>
+ <div id="summary" hidden>
+  <label for="message">Confira suas respostas e edite a mensagem se quiser.</label>
+  <textarea id="message" rows="10" autocomplete="off"></textarea>
+  <p id="send-info">Demonstração com dados fictícios. Nenhuma resposta será enviada.</p>
+  <button type="button" class="btn fill" id="whatsapp" aria-describedby="send-info">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 17.9A10 10 0 1 1 7 20.6L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.8c.4-.3 1.1-.3 1.4.2l1.1 2.5c.2.5-.4 1.1-1 1.7.7 1.6 2.1 2.9 3.8 3.5l1.2-1.4c.2-.2.4-.3.8-.1l2.3 1.1c.6.3.3 1.4-.2 2-1 1.4-2.8 1.3-4.4.6-3.2-1.3-6.7-5-6.6-7.6 0-1 .7-2.1 1.6-2.5Z"/></svg>
+   Simular envio pelo WhatsApp
+  </button>
+  <div class="review-actions">
+   <button type="button" class="back">Revisar respostas</button>
+   <button type="button" id="copy">Copiar mensagem</button>
+  </div>
+  <p role="status" id="status"></p>
+ </div>
+ <p class="note">Use apenas dados fictícios. Ao fechar, suas respostas são apagadas.</p>
+</dialog>
+<dialog id="sources" class="panel" aria-label="Créditos do projeto">
+ <button class="round close" aria-label="Fechar"><svg><use href="#close"/></svg></button>
+ <h2>Créditos</h2>
+ <p>Caio Reis é um personagem fictício. Os modelos das fotografias e dos vídeos não representam clientes nem endossam o serviço.</p>
+ <div id="links"><a href="https://www.pexels.com/photo/young-man-lifting-dumbbells-in-gym-setting-32085164/" target="_blank" rel="noopener">01 · foad shariyati</a><a href="https://www.pexels.com/photo/man-in-black-reebok-shoes-about-to-carry-barbell-949129/" target="_blank" rel="noopener">02 · Victor Freitas</a><a href="https://www.pexels.com/photo/woman-lifting-barbell-1552249/" target="_blank" rel="noopener">03 · Leon Mart</a><a href="https://www.pexels.com/video/close-up-of-dumbbells-6053511/" target="_blank" rel="noopener">Vídeo 1</a><a href="https://www.pexels.com/video/man-exercising-with-dumbbells-in-gym-35585667/" target="_blank" rel="noopener">Vídeo 2</a><a href="https://www.pexels.com/video/a-person-doing-bench-press-exercise-5320001/" target="_blank" rel="noopener">Vídeo 3</a><a href="https://www.pexels.com/video/a-woman-lifting-heavy-weights-in-a-gym-3195395/" target="_blank" rel="noopener">Vídeo 4</a><a href="https://www.pexels.com/video/a-woman-doing-push-ups-on-a-boxing-ring-4754030/" target="_blank" rel="noopener">Vídeo 5</a></div>
+ <h3>Transformações</h3>
+ <div id="photo-credits"></div>
+ <p>As fotos foram separadas e enquadradas para o comparador. Cada recorte mantém a licença da obra de origem. Nenhum corpo foi retocado.</p>
+ <p>Trilha instrumental original. Fotos da capa e do perfil e clipes de treino sob a <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">licença Pexels</a>.</p>
+</dialog>
+</body>
+</html>

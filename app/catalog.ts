@@ -91,9 +91,42 @@ export type Project = {
   detail?: string;
   mobile?: boolean;
   desktopPreview?: string;
+  quote?: { site: string; example: string; features: string[] };
   action?: string;
 };
 export const projects: Project[] = [
+  {
+    id: "caio-reis",
+    name: "Caio Reis",
+    tag: "Personal trainer · Demonstração",
+    url: "caio-reis/",
+    mobile: true,
+    action: "Testar site",
+    areas: ["landing-page", "institucional"],
+    description:
+      "Veja o vídeo de treino, compare os planos e simule a avaliação inicial de um aluno pelo celular.",
+    quote: {
+      site: "um site para personal trainer",
+      example: "Ex. Personal trainer em Fortaleza",
+      features: ["Vídeo de treino", "Planos e preços", "Avaliação inicial", "Antes e depois", "Contato pelo WhatsApp"],
+    },
+  },
+  {
+    id: "brumelia",
+    name: "Brumélia",
+    tag: "Pousada · Demonstração",
+    url: "brumelia/",
+    mobile: true,
+    action: "Testar site",
+    areas: ["institucional", "agendamentos", "landing-page"],
+    description:
+      "Explore as cabanas na Serra da Mantiqueira, escolha as datas e simule o valor da estadia.",
+    quote: {
+      site: "um site para pousada",
+      example: "Ex. Pousada em Itarema",
+      features: ["Galeria das acomodações", "Calendário de reservas", "Cálculo de diárias", "Contato pelo WhatsApp"],
+    },
+  },
   {
     id: "acai",
     name: "Açaí do Villa",

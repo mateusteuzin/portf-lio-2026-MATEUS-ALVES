@@ -1249,6 +1249,12 @@ body:has(dialog[open]) {
   aspect-ratio: 16 / 9;
   background: linear-gradient(128deg, #e0d5c5, #f1ece4 55%, #d9cbb6);
 }
+.shot.devices-caio-reis {
+  background: linear-gradient(140deg, #474d42, #22261e 65%, #a5c55d);
+}
+.shot.devices-brumelia {
+  background: linear-gradient(140deg, #c5c6ba, #e7ddcb 65%, #8c775b);
+}
 .devices img {
   position: absolute;
   width: 81%;

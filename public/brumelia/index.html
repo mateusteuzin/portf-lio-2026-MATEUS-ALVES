@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brumélia — Pousada na Serra da Mantiqueira</title>
+<meta name="description" content="Três cabanas entre as montanhas de Gonçalves, Minas Gerais. Descubra a Brumélia, uma pousada fictícia criada para portfólio.">
+<meta name="theme-color" content="#322c26">
+<meta name="robots" content="noindex">
+<link rel="icon" href="marca.svg">
+<link rel="preload" href="assets/serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=2">
+<script defer src="site.js?v=2"></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="sol" viewBox="0 0 94 60"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65">
+<path d="M3 43Q21 30 43 42T91 42M9 50Q25 39 43 49T85 50M24 54Q32 50 43 55T65 57"/>
+<path d="M30 35a17 17 0 1 1 33 6M47 2v10M39 8l1.7 5M30 7l5 9M24 15l4 4M13 20l11 5M14 31l6 1M55 8l-1.7 5M64 7l-5 9M70 15l-4 4M81 20l-11 5M80 31l-6 1M79 38h7"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M14 4l8 8-8 8"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M21 14v7h-7M10 21H3v-7"/></symbol>
+</svg>
+<header id="top">
+ <a class="brand" aria-label="Brumélia, início" href="#inicio"><svg><use href="#sol"/></svg>Brumélia</a>
+ <nav aria-label="Principal" id="nav"><a href="#pousada">A pousada</a><a href="#cabanas">Cabanas</a><a href="#experiencias">Experiências</a><a href="#localizacao">Localização</a></nav>
+ <button class="pill" data-book>Reservar <svg class="icon"><use href="#up"/></svg></button>
+ <button class="toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main>
+<section id="inicio" class="hero" aria-label="Boas-vindas">
+ <svg class="sunrise" aria-hidden="true"><use href="#sol"/></svg>
+ <div class="vista"><div id="slides"><img data-id="horizonte" src="assets/horizonte1920.webp" srcset="assets/horizonte960.webp 960w,assets/horizonte1920.webp 1920w,assets/horizonte3840.webp 3840w" sizes="(max-aspect-ratio: 3/2) 145svh, 100vw" alt="Cabana de madeira na encosta iluminada pelo sol baixo entre pinheiros" fetchpriority="high"></div></div>
+ <div class="title">
+  <div class="eyebrow location"><span></span>Serra da Mantiqueira, MG<span></span></div>
+  <h1>Brumélia</h1>
+  <p>O luxo de não ter pressa.</p>
+ </div>
+ <div class="herofoot">
+  <button id="som" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Som ambiente</span></button>
+  <audio id="audio" loop preload="none" src="assets/amanhecer.mp3"></audio>
+  <a class="explore" href="#pousada"><span class="eyebrow">Explorar</span><svg width="18" height="38" viewBox="0 0 18 38" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 0v36m-7-7 7 7 7-7"/></svg></a>
+  <div class="controls"><span class="count" aria-live="polite"><b id="slideNum">01</b><span class="track"></span>04</span><button class="circle prev" aria-label="Imagem anterior"><svg class="icon"><use href="#arrow"/></svg></button><button class="circle next" aria-label="Próxima imagem"><svg class="icon"><use href="#arrow"/></svg></button></div>
+ </div>
+</section>
+<section id="pousada">
+ <div class="postcard left" data-photo="janela" data-speed="0.1"></div>
+ <div class="intro reveal">
+  <svg class="seal"><use href="#sol"/></svg>
+  <div class="eyebrow">A pousada</div>
+  <h2>Entre a mata<br>e <em>as nuvens.</em></h2>
+  <p>Em Gonçalves, no sul de Minas, três cabanas se escondem entre as árvores. De manhã, o café chega à varanda. À noite, a luz vem da fogueira e das estrelas.</p>
+  <a href="#cabanas" class="textlink">Conheça as cabanas <svg class="icon down"><use href="#arrow"/></svg></a>
+ </div>
+ <div class="postcard right" data-photo="trilha" data-speed="-0.09"></div>
+</section>
+<section id="cabanas">
+ <div class="cabheading reveal"><h2>As cabanas</h2><div id="tabs" role="group" aria-label="Escolha uma cabana"></div></div>
+ <div class="room reveal">
+  <div class="roompic">
+   <button id="openphoto" aria-label="Ampliar foto da cabana"><span class="circle"><svg class="icon"><use href="#expand"/></svg></span></button>
+   <div class="controls"><span class="count" id="roomNum"></span><button class="circle prev" aria-label="Foto anterior"><svg class="icon"><use href="#arrow"/></svg></button><button class="circle next" aria-label="Próxima foto"><svg class="icon"><use href="#arrow"/></svg></button></div>
+  </div>
+  <div id="roomtext" aria-live="polite"></div>
+ </div>
+</section>
+<section id="experiencias">
+ <div class="reveal"><div class="eyebrow">Experiências</div><h2>Um dia <em>na serra.</em></h2></div>
+ <div class="journey">
+  <article class="reveal"><div data-photo="cafe"></div><span class="eyebrow">08h00 &nbsp; / &nbsp; Na varanda</span><h3>Café de Minas</h3><p>O cheiro do café coado anuncia a cesta com pão de queijo, frutas da estação e geleia feita aqui.</p></article>
+  <article class="reveal"><div data-photo="vale"></div><span class="eyebrow">16h00 &nbsp; / &nbsp; No mirante</span><h3>Trilha da bruma</h3><p>Uma caminhada leve de vinte minutos por entre as árvores até o banco de madeira com vista para o vale.</p></article>
+  <article class="reveal"><div data-photo="fogo"></div><span class="eyebrow">19h00 &nbsp; / &nbsp; Sob as estrelas</span><h3>Roda de fogo</h3><p>Nas noites de céu aberto, a gente acende a fogueira no jardim. Pegue uma manta e escolha seu lugar.</p></article>
+ </div>
+</section>
+<section id="localizacao">
+ <div data-photo="serra" class="hills" data-speed="0.15"></div>
+ <div class="reveal"><div class="eyebrow">Localização</div>
+ <h2>Gonçalves, <em>Minas Gerais</em></h2>
+ <p>A 8 km do centro de Gonçalves, entre as montanhas da Mantiqueira. Os últimos 3 km são por estrada de terra.</p>
+ <a rel="noopener" target="_blank" class="pill" href="https://www.google.com/maps/search/?api=1&query=Centro%2C+Gon%C3%A7alves%2C+MG%2C+Brasil">Ver a cidade no mapa <svg class="icon"><use href="#up"/></svg></a></div>
+</section>
+<section id="duvidas" class="reveal">
+ <h2>Antes de <em>vir.</em></h2>
+ <div class="questions">
+  <details><summary>Quais são os horários de entrada e saída?</summary><p>O check-in acontece das 15h às 21h. No dia da saída, a cabana fica à sua disposição até as 12h.</p></details>
+  <details><summary>O que está incluído na diária?</summary><p>Café da manhã na cabana, roupa de cama e banho, internet, estacionamento e acesso à trilha e à fogueira. A diária vale para uma ou duas pessoas.</p></details>
+  <details><summary>Posso levar crianças ou animais?</summary><p>As cabanas recebem até dois adultos. Por causa das encostas e da fauna local, não recebemos crianças nem animais de estimação.</p></details>
+  <details><summary>Como funciona o cancelamento?</summary><p>Nesta simulação, o cancelamento é gratuito até sete dias antes da entrada. Depois desse prazo, a taxa prevista é de uma diária. Nenhum pagamento é processado neste site.</p></details>
+ </div>
+</section>
+</main>
+<footer>
+ <svg class="seal"><use href="#sol"/></svg>
+ <h2>Até <em>breve.</em></h2>
+ <button data-book class="pill">Reservar uma cabana <svg class="icon"><use href="#up"/></svg></button>
+ <div class="endline"><a href="#inicio" class="brand">Brumélia</a><span>Pousada fictícia · <a href="../portfolio/#pedido-brumelia">Quero um site assim ↗</a></span><button id="credits">Fotografias</button><a href="#inicio">Voltar ao topo <svg class="icon backtop"><use href="#arrow"/></svg></a></div>
+</footer>
+<dialog id="gallery" aria-label="Fotos da cabana">
+ <button class="circle exit" aria-label="Fechar galeria"><svg class="icon"><use href="#close"/></svg></button>
+ <div class="bigpic"></div><div class="controls"><button class="circle prev" aria-label="Foto anterior"><svg class="icon"><use href="#arrow"/></svg></button><span id="caption"></span><button class="circle next" aria-label="Próxima foto"><svg class="icon"><use href="#arrow"/></svg></button></div>
+</dialog>
+<dialog id="booking" class="paper" aria-labelledby="drawerTitle">
+ <button class="circle exit" aria-label="Fechar"><svg class="icon"><use href="#close"/></svg></button>
+ <div class="eyebrow">Brumélia &nbsp; / &nbsp; Reservas</div>
+ <h2 id="drawerTitle">Sua estadia</h2>
+ <div id="reserve"></div>
+ <p class="demo">Simulação de portfólio. Datas e valores fictícios. Nenhuma cobrança ou reserva real será feita.</p>
+</dialog>
+<dialog class="paper" id="sources" aria-label="Créditos das fotografias">
+ <button class="circle exit" aria-label="Fechar"><svg class="icon"><use href="#close"/></svg></button>
+ <h2>Fotografias</h2>
+ <p>Estas fotografias ilustram uma pousada fictícia e retratam locais diferentes. Confira os trabalhos dos fotógrafos no <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>.</p>
+ <div id="creditlist"><a target="_blank" rel="noopener" href="https://unsplash.com/photos/black-and-brown-house-near-trees-BSQq5dRT_KU">Lili Kovac<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-bed-sitting-in-a-bedroom-next-to-a-window-rbKaMuKaqz0">Steven Van Elk<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-chandelier-zqMSQ8NtBvM">Clay Banks<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-cabin-in-the-woods-surrounded-by-trees-JSezq0Td59k">Polina Kuzovkova<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-bed-sitting-in-a-bedroom-next-to-a-window-B2RKwf2IaJU">Andrew Spencer<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/white-sofa-set-near-window-IWfe63thJxk">Andrea Davis<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/cabin-with-smoke-coming-out-of-chimney-near-trees-PYkX4ruvXXs">Romanas<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-bed-with-a-white-comforter-and-a-wooden-headboard-rp-szRaARvQ">Hans<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-room-with-a-stove-and-a-chair-in-it-bQTVoJHrkO0">Hans<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-view-of-a-mountain-range-with-clouds-in-the-sky-yLaPN1_wH4o">Jascha Caballero<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/cup-of-coffee-and-three-cookies-on-saucer-esU8sgp31zg">Anshu A<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/fire-on-brown-fire-pit-xGtkdXvt4k8">R.D. Smith<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/green-trees-on-brown-field-during-daytime-uSQKwRQTjPQ">Ju On<span>Unsplash ↗</span></a><a target="_blank" rel="noopener" href="https://unsplash.com/photos/a-view-of-a-mountain-range-covered-in-fog-NzZvhdqFgaQ">iuliu illes<span>Unsplash ↗</span></a></div>
+</dialog>
+</body></html>

@@ -30,7 +30,18 @@ test("bio points to the portfolio, services and prefilled WhatsApp", async () =>
 test("gallery has a preview and a quote link for every entry", async () => {
   const page = await html("portfolio/");
   const cards = page.match(/<article[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(cards.length, 9);
+  assert.equal(cards.length, 11);
+  for (const id of ["caio-reis", "brumelia"]) {
+    const card = cards.find((entry) => entry.includes('href="../' + id + '/"'));
+    assert.ok(card);
+    assert.match(card, /Demonstração/);
+    assert.ok(card.includes("../previas/" + id + "-mini.webp"));
+    assert.ok(card.includes('href="#pedido-' + id + '"'));
+    for (const variant of ["", "-mini", "-celular", "-4k"]) {
+      await readFile(new URL("previas/" + id + variant + ".webp", site));
+    }
+    assert.ok((await html(id + "/")).includes('src="site.js'));
+  }
   for (const card of cards) {
     assert.match(card, /href="#pedido-/);
     assert.match(card, /src="\.\.\/previas\//);
@@ -72,7 +83,7 @@ test("4K images are 3840 by 2160 and have lightweight companions", async () => {
   const previews = new URL("previas/", site);
   const list = await readdir(previews);
   const photos = list.filter((s) => s.endsWith("-4k.webp"));
-  assert.equal(photos.length, 10);
+  assert.equal(photos.length, 12);
   for (const photo of photos) {
     const image = await readFile(new URL(photo, previews));
     assert.equal(image.toString("ascii", 12, 16), "VP8 ");

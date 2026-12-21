@@ -215,7 +215,7 @@ function Card({
   return (
     <article className="work">
       <button
-        className={phone ? "shot phone-pair" : item.mobile ? "shot devices" : "shot"}
+        className={phone ? "shot phone-pair" : item.mobile ? "shot devices devices-" + item.id : "shot"}
         onClick={() => show(item, item.mobile && window.matchMedia("(max-width: 640px)").matches
           ? item.id + "-celular" : item.id)}
         aria-label={phone ? "Ver Açaí do Villa no celular" : "Ampliar " + item.name + " em 4K" + (item.mobile ? " e no celular" : "")}
@@ -253,7 +253,7 @@ function Card({
           </button>
         )}
         <div className="actions">
-          <a href={item.url} {...external}>
+          <a href={item.url.startsWith("https://") ? item.url : base + item.url} {...external}>
             {item.action ?? "Abrir site"} <ExternalLink />
           </a>
           <a className="similar" href={"#pedido-" + item.id + ref}>
@@ -625,7 +625,7 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
     [extra, setExtra] = useState(""),
     [chosen, setChosen] = useState<string[]>([]),
     [copied, setCopied] = useState(false);
-  const features =
+  const features = project?.quote?.features ?? (
     project?.id === "acai"
       ? [
           "Cardápio online",
@@ -634,8 +634,8 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
           "Controle de vendas",
           "Controle de caixa",
         ]
-      : service.features;
-  const info =
+      : service.features);
+  const info = project?.quote?.site ?? (
     project?.id === "acai"
       ? "um sistema de pedidos online"
       : project?.id === "passo"
@@ -649,7 +649,7 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
               sistemas: "um sistema ou dashboard",
               ideia: "um projeto personalizado",
             } as Record<string, string>
-          )[service.id];
+          )[service.id]);
   const message = [
     "Oi, Mateus! Vim pelo seu portfólio e gostaria de um orçamento para " +
       info +
@@ -687,9 +687,9 @@ function Quote({ service, project }: { service: Service; project?: Project }) {
         Seu negócio <small>(opcional)</small>
         <input
           placeholder={
-            service.id === "lojas" || project?.id === "acai"
+            project?.quote?.example ?? (service.id === "lojas" || project?.id === "acai"
               ? "Ex. Hamburgueria em Itarema"
-              : "Ex. Barbearia em Fortaleza"
+              : "Ex. Barbearia em Fortaleza")
           }
           value={business}
           maxLength={72}
