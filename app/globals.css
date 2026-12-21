@@ -1245,6 +1245,90 @@ body:has(dialog[open]) {
     right: 7px;
   }
 }
+.shot.phone-pair {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(125deg, #fae5dc, #f0dfef 64%, #e7c5df);
+}
+.phone-pair img {
+  position: absolute;
+  top: 9%;
+  width: 39%;
+  left: 8%;
+  aspect-ratio: 390 / 790;
+  border: 3px solid #261728;
+  border-radius: 12% / 6%;
+  box-shadow: 0 6px 16px #461c4430;
+  rotate: -5deg;
+}
+.phone-pair img + img {
+  left: 52%;
+  top: 6%;
+  aspect-ratio: 390 / 630;
+  rotate: 4deg;
+}
+.modal.phone-viewer {
+  width: min(96vw, 422px);
+}
+.phone-viewer .viewer-title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.phone-options {
+  display: flex;
+  background: var(--light);
+  border-radius: 12px;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+.phone-options button {
+  flex: 1 0 auto;
+  padding-inline: 5px;
+  min-height: 41px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.phone-options button[aria-pressed="true"] {
+  background: #4c0960;
+}
+.phone-viewer .zoom {
+  height: min(632px, max(130px, 96dvh - 228px));
+  max-height: none;
+  background: #faf8f5;
+  border: 1px solid var(--line);
+}
+.phone-viewer .zoom button {
+  aspect-ratio: auto;
+}
+.phone-viewer .zoom.expanded button {
+  width: 160%;
+}
+.phone-viewer .viewer-tools > * {
+  padding-inline: 10px;
+}
+@keyframes open-panel {
+  from { opacity: 0; transform: translateY(9px) scale(.99); }
+}
+@keyframes reveal-screen {
+  from { opacity: .35; transform: translateX(6px); }
+}
+@keyframes unfold-preview {
+  from { opacity: 0; translate: 15% 35%; rotate: 9deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: open-panel 190ms ease-out; }
+  .phone-viewer .zoom img { animation: reveal-screen 175ms ease-out; }
+  .fan img { animation: unfold-preview 420ms ease-out backwards; }
+  .fan img:nth-child(2) { animation-delay: 65ms; }
+  .fan img:nth-child(3) { animation-delay: 130ms; }
+  .gallery .grid .work { animation: open-panel 260ms ease-out backwards; }
+  .gallery .grid .work:nth-child(2) { animation-delay: 45ms; }
+  .gallery .grid .work:nth-child(3) { animation-delay: 90ms; }
+  :is(.filters,.phone-options,.viewer-tools,.actions) > :active {
+    transform: scale(.97);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

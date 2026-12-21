@@ -210,24 +210,32 @@ function Card({
   show: ViewShot;
   area: string;
 }) {
+  const phone = item.id === "acai";
   const ref = area && item.areas.includes(area) ? "_" + area : "";
   return (
     <article className="work">
       <button
-        className="shot"
+        className={phone ? "shot phone-pair" : "shot"}
         onClick={() => show(item)}
-        aria-label={"Ampliar " + item.name + " em 4K"}
+        aria-label={phone ? "Ver Açaí do Villa no celular" : "Ampliar " + item.name + " em 4K"}
       >
-        <img
-          src={asset(base, item.id)}
-          width="840"
-          height="473"
-          loading="lazy"
-          alt={"Prévia de " + item.name}
-        />
+        {phone ? (
+          <>
+            <img src={asset(base, "villa-capa")} alt="" loading="lazy" />
+            <img src={asset(base, "villa-lista")} alt="Açaí no copo em três tamanhos" loading="lazy" />
+          </>
+        ) : (
+          <img
+            src={asset(base, item.id)}
+            width="840"
+            height="473"
+            loading="lazy"
+            alt={"Prévia de " + item.name}
+          />
+        )}
         <span>
           <Expand />
-          4K
+          {phone ? "Celular" : "4K"}
         </span>
       </button>
       <div className="info">
@@ -436,6 +444,12 @@ function Overlay({
     </dialog>
   );
 }
+const villaScreens = [
+  { id: "villa-copos", label: "Copos", alt: "Copos de açaí de 300, 400 e 500 ml" },
+  { id: "villa-mais", label: "Mais opções", alt: "Marmitas, vitaminas de açaí e gelatos" },
+  { id: "villa-montar", label: "Montagem", alt: "Escolha da base e dos complementos do açaí" },
+];
+
 function Gallery({
   project,
   id,
@@ -450,19 +464,38 @@ function Gallery({
   show: ViewShot;
 }) {
   const [zoom, setZoom] = useState(false);
-  const url = asset(base, id, true);
+  const [screen, setScreen] = useState(villaScreens[0]);
+  const phone = project.id === "acai";
+  const desktop = asset(base, id, true);
+  const url = phone ? asset(base, screen.id) : desktop;
   return (
-    <Overlay label={"Prévia de " + project.name} close={close} kind="viewer">
+    <Overlay label={"Prévia de " + project.name} close={close} kind={phone ? "viewer phone-viewer" : "viewer"}>
       <div className="viewer-title">
         <h2>{project.name}</h2>
-        <small>4K · 3840 × 2160</small>
+        <small>{phone ? "Cardápio no celular" : "4K · 3840 × 2160"}</small>
       </div>
-      <div className={"zoom " + (zoom ? "expanded" : "")} key={id}>
+      {phone && (
+        <div className="phone-options" role="group" aria-label="Telas do cardápio">
+          {villaScreens.map((option) => (
+            <button
+              key={option.id}
+              aria-pressed={screen.id === option.id}
+              onClick={() => {
+                setScreen(option);
+                setZoom(false);
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={"zoom " + (zoom ? "expanded" : "")} key={url}>
         <button
-          aria-label={zoom ? "Reduzir captura" : "Ampliar captura"}
+          aria-label={(zoom ? "Reduzir captura" : "Ampliar captura") + (phone ? " de " + screen.alt : "")}
           onClick={() => setZoom(!zoom)}
         >
-          <img alt={"Tela de " + project.name} src={url} />
+          <img alt={phone ? screen.alt : "Tela de " + project.name} src={url} />
         </button>
       </div>
       <div className="viewer-tools">
@@ -481,8 +514,8 @@ function Gallery({
             {id === project.id ? "Produto" : "Catálogo"}
           </button>
         )}
-        <a href={url} {...external}>
-          Abrir 4K <ExternalLink />
+        <a href={desktop} {...external}>
+          {phone ? "Computador 4K" : "Abrir 4K"} <ExternalLink />
         </a>
       </div>
     </Overlay>

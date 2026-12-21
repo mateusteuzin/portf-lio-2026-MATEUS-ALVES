@@ -39,6 +39,14 @@ test("gallery has a preview and a quote link for every entry", async () => {
   assert.ok(page.includes("https://passo-firme-ten.vercel.app/"));
   const villa = cards.find((card) => card.includes("Açaí do Villa"));
   assert.ok(villa);
+  assert.match(villa, /Ver Açaí do Villa no celular/);
+  for (const name of ["capa", "lista", "copos", "mais", "montar"]) {
+    const path = "previas/villa-" + name + ".webp";
+    const data = await readFile(new URL(path, site));
+    assert.ok(data.length < 125000);
+    if (["capa", "lista"].includes(name)) assert.ok(villa.includes(path));
+    else assert.ok(!villa.includes(path));
+  }
   assert.ok(villa.includes('href="https://acaidovilla.online/"'));
   assert.match(villa, /Pedidos online e gestão/);
   assert.match(villa, /estoque, as vendas e o caixa/);
