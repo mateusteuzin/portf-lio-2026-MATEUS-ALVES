@@ -1245,6 +1245,31 @@ body:has(dialog[open]) {
     right: 7px;
   }
 }
+.shot.devices {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(128deg, #e0d5c5, #f1ece4 55%, #d9cbb6);
+}
+.devices img {
+  position: absolute;
+  width: 81%;
+  top: 7%;
+  left: 3%;
+  border-radius: 6px;
+  box-shadow: 0 5px 16px #49342138;
+}
+.devices .device-phone {
+  width: 22%;
+  aspect-ratio: 234 / 486;
+  left: auto;
+  right: 3%;
+  top: 13%;
+  border: 2px solid #25241f;
+  border-radius: 12% / 6%;
+}
+.devices span {
+  right: 27%;
+  bottom: 4%;
+}
 .shot.phone-pair {
   aspect-ratio: 16 / 9;
   background: linear-gradient(125deg, #fae5dc, #f0dfef 64%, #e7c5df);
@@ -1292,6 +1317,16 @@ body:has(dialog[open]) {
 .phone-options button[aria-pressed="true"] {
   background: #4c0960;
 }
+.device-options {
+  max-width: 390px;
+  margin-inline: auto;
+}
+.device-options button[aria-pressed="true"] {
+  background: var(--ink);
+}
+.viewer:has(.device-options):not(.phone-viewer) .zoom {
+  max-height: max(135px, 96dvh - 202px);
+}
 .phone-viewer .zoom {
   height: min(632px, max(130px, 96dvh - 228px));
   max-height: none;
@@ -1303,6 +1338,14 @@ body:has(dialog[open]) {
 }
 .phone-viewer .zoom.expanded button {
   width: 160%;
+}
+.phone-viewer .device-options + .zoom:not(.expanded) {
+  height: auto;
+}
+.phone-viewer .device-options + .zoom:not(.expanded) button {
+  width: min(100%, max(160px, (96dvh - 211px) * 780 / 1620));
+  margin-inline: auto;
+  aspect-ratio: 780 / 1620;
 }
 .phone-viewer .viewer-tools > * {
   padding-inline: 10px;

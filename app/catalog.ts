@@ -89,6 +89,7 @@ export type Project = {
   description: string;
   areas: string[];
   detail?: string;
+  mobile?: boolean;
   action?: string;
 };
 export const projects: Project[] = [
@@ -141,6 +142,7 @@ export const projects: Project[] = [
   },
   {
     id: "kauanne",
+    mobile: true,
     name: "Kauanne Pontes",
     tag: "Portfólio de engenharia",
     url: "https://kauanne-pontes-elevated-engineering.vercel.app/",
