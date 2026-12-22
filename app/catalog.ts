@@ -96,6 +96,22 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
+    id: "veloce",
+    name: "Veloce",
+    tag: "Concessionária de luxo · Demonstração",
+    url: "https://veloce-motors-pi.vercel.app/",
+    mobile: true,
+    action: "Visitar site",
+    areas: ["institucional", "agendamentos"],
+    description:
+      "Veja o interior de cada carro, compare as fichas técnicas lado a lado e simule uma visita ao showroom.",
+    quote: {
+      site: "um site para concessionária",
+      example: "Ex. Loja de veículos em Fortaleza",
+      features: ["Galeria de veículos", "Comparação de modelos", "Favoritos", "Agendamento de visitas"],
+    },
+  },
+  {
     id: "noctrl",
     name: "NOCTRL",
     tag: "Streetwear · Demonstração",

@@ -1249,6 +1249,9 @@ body:has(dialog[open]) {
   aspect-ratio: 16 / 9;
   background: linear-gradient(128deg, #e0d5c5, #f1ece4 55%, #d9cbb6);
 }
+.shot.devices-veloce {
+  background: linear-gradient(140deg, #68737a, #30373d 65%, #78171c);
+}
 .shot.devices-noctrl {
   background: linear-gradient(140deg, #555652, #222320 64%, #f6ca20);
 }
