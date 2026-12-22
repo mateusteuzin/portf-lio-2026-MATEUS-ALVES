@@ -149,6 +149,8 @@ export const projects: Project[] = [
   },
   {
     id: "melanina",
+    desktopPreview: "melanina-mayara",
+    mobile: true,
     name: "La Melanina",
     tag: "Estúdio de bronzeamento",
     url: "https://la-melanina.vercel.app/",

@@ -48,6 +48,16 @@ test("gallery has a preview and a quote link for every entry", async () => {
     assert.doesNotMatch(card, /-4k.webp/);
   }
   assert.ok(page.includes("https://passo-firme-ten.vercel.app/"));
+  const melanina = cards.find((card) => card.includes("La Melanina"));
+  assert.ok(melanina);
+  assert.match(melanina, /Ampliar La Melanina em 4K e no celular/);
+  assert.ok(melanina.includes("../previas/melanina-mayara.webp"));
+  assert.ok(melanina.includes("../previas/melanina-mini.webp"));
+  assert.ok(!melanina.includes("../previas/melanina.webp"));
+  await readFile(new URL("previas/melanina-mayara-4k.webp", site));
+  const phone = await readFile(new URL("previas/melanina-celular.webp", site));
+  assert.equal(phone.readUInt16LE(26) & 0x3fff, 780);
+  assert.equal(phone.readUInt16LE(28) & 0x3fff, 1620);
   const kauanne = cards.find((card) => card.includes("Kauanne Pontes"));
   assert.ok(kauanne);
   assert.match(kauanne, /Ampliar Kauanne Pontes em 4K e no celular/);
