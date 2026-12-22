@@ -30,7 +30,17 @@ test("bio points to the portfolio, services and prefilled WhatsApp", async () =>
 test("gallery has a preview and a quote link for every entry", async () => {
   const page = await html("portfolio/");
   const cards = page.match(/<article[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(cards.length, 11);
+  assert.equal(cards.length, 12);
+  const noctrl = cards.find((card) => card.includes('href="https://noctrl-streetwear.vercel.app/"'));
+  assert.ok(noctrl);
+  assert.match(noctrl, /Testar loja/);
+  assert.ok(noctrl.includes('href="#pedido-noctrl"'));
+  assert.ok(noctrl.includes("../previas/noctrl.webp"));
+  assert.ok(noctrl.includes("../previas/noctrl-mini.webp"));
+  assert.ok(!noctrl.includes("../previas/noctrl-celular.webp"));
+  const noctrlPhone = await readFile(new URL("previas/noctrl-celular.webp", site));
+  assert.equal(noctrlPhone.readUInt16LE(26) & 0x3fff, 780);
+  assert.equal(noctrlPhone.readUInt16LE(28) & 0x3fff, 1620);
   for (const id of ["caio-reis", "brumelia"]) {
     const card = cards.find((entry) => entry.includes('href="../' + id + '/"'));
     assert.ok(card);
@@ -93,7 +103,7 @@ test("4K images are 3840 by 2160 and have lightweight companions", async () => {
   const previews = new URL("previas/", site);
   const list = await readdir(previews);
   const photos = list.filter((s) => s.endsWith("-4k.webp"));
-  assert.equal(photos.length, 12);
+  assert.equal(photos.length, 13);
   for (const photo of photos) {
     const image = await readFile(new URL(photo, previews));
     assert.equal(image.toString("ascii", 12, 16), "VP8 ");

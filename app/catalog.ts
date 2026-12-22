@@ -96,6 +96,22 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
+    id: "noctrl",
+    name: "NOCTRL",
+    tag: "Streetwear · Demonstração",
+    url: "https://noctrl-streetwear.vercel.app/",
+    mobile: true,
+    action: "Testar loja",
+    areas: ["lojas"],
+    description:
+      "Escolha as peças direto nas fotos da coleção, veja como vestem e simule a compra com frete e desconto no Pix.",
+    quote: {
+      site: "uma loja virtual de roupas",
+      example: "Ex. Marca de streetwear em Fortaleza",
+      features: ["Compra pelo look", "Filtros por tamanho", "Favoritos e sacola", "Cálculo de frete"],
+    },
+  },
+  {
     id: "caio-reis",
     name: "Caio Reis",
     tag: "Personal trainer · Demonstração",
