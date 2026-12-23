@@ -583,6 +583,10 @@ button[aria-pressed="true"] {
   flex-direction: column;
   box-shadow: var(--card);
 }
+.work:target {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #194fed1a, var(--card);
+}
 .shot {
   width: 100%;
   position: relative;
@@ -667,6 +671,16 @@ button[aria-pressed="true"] {
 }
 .info .detail {
   margin-top: 11px;
+}
+.work-demos {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin: 4px 0 -12px;
+}
+.work-demos .detail {
+  min-height: 44px;
+  margin-top: 0;
 }
 .block {
   padding-top: 98px;
@@ -1251,6 +1265,9 @@ body:has(dialog[open]) {
 }
 .shot.devices-veloce {
   background: linear-gradient(140deg, #68737a, #30373d 65%, #78171c);
+}
+.shot.devices-corta {
+  background: linear-gradient(135deg, #c4f8eb, #a9c2ff 55%, #6f91ec);
 }
 .shot.devices-noctrl {
   background: linear-gradient(140deg, #555652, #222320 64%, #f6ca20);

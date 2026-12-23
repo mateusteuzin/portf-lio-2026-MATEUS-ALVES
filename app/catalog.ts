@@ -1,5 +1,7 @@
 import {
+  type LucideIcon,
   CalendarDays,
+  CirclePlay,
   PanelsTopLeft,
   ShoppingBag,
   Building2,
@@ -83,6 +85,7 @@ export const services = [
 ];
 export type Project = {
   id: string;
+  anchor?: string;
   name: string;
   tag: string;
   url: string;
@@ -91,6 +94,7 @@ export type Project = {
   detail?: string;
   mobile?: boolean;
   desktopPreview?: string;
+  demos?: { label: string; fragment: string; icon: LucideIcon }[];
   quote?: { site: string; example: string; features: string[] };
   action?: string;
 };
@@ -192,12 +196,30 @@ export const projects: Project[] = [
   },
   {
     id: "corta",
+    anchor: "cortaflow",
     name: "CortaFlow",
-    tag: "Sistema para barbearias",
-    url: "https://cortaflow.vercel.app/",
+    tag: "Agenda e gestão para barbearias",
+    url: "https://cortaflow.com.br/",
+    desktopPreview: "corta-fluxo",
+    mobile: true,
     areas: ["agendamentos", "sistemas"],
     description:
-      "Conheça o painel que reúne a agenda dos barbeiros, a gestão de clientes e os indicadores da barbearia.",
+      "O cliente escolhe serviço, barbeiro e horário pelo link. A barbearia acompanha a agenda, o caixa e as comissões pelo celular.",
+    demos: [
+      { label: "Ver vídeos", fragment: "demonstracao", icon: CirclePlay },
+      { label: "Simular reserva", fragment: "produto", icon: CalendarDays },
+    ],
+    quote: {
+      site: "um sistema de agendamento e gestão para barbearia",
+      example: "Ex. Barbearia com três profissionais",
+      features: [
+        "Agendamento por link",
+        "Agenda por profissional",
+        "Comissões da equipe",
+        "Controle de caixa",
+        "Relatórios de atendimento",
+      ],
+    },
   },
   {
     id: "wind",

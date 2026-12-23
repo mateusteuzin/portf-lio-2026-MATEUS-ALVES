@@ -213,7 +213,7 @@ function Card({
   const phone = item.id === "acai";
   const ref = area && item.areas.includes(area) ? "_" + area : "";
   return (
-    <article className="work">
+    <article className="work" id={area ? undefined : item.anchor}>
       <button
         className={phone ? "shot phone-pair" : item.mobile ? "shot devices devices-" + item.id : "shot"}
         onClick={() => show(item, item.mobile && window.matchMedia("(max-width: 640px)").matches
@@ -247,6 +247,21 @@ function Card({
         <small>{item.tag}</small>
         <h3>{item.name}</h3>
         <p>{item.description}</p>
+        {item.demos && (
+          <div className="work-demos">
+            {item.demos.map(({ fragment, label, icon: Icon }) => (
+              <a
+                key={fragment}
+                className="detail"
+                href={item.url + "#" + fragment}
+                aria-label={label + " no " + item.name}
+                {...external}
+              >
+                <Icon aria-hidden="true" /> {label}
+              </a>
+            ))}
+          </div>
+        )}
         {item.detail && (
           <button className="detail" onClick={() => show(item, item.detail)}>
             Ver tela do produto <Expand />

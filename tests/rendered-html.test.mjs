@@ -31,6 +31,21 @@ test("gallery has a preview and a quote link for every entry", async () => {
   const page = await html("portfolio/");
   const cards = page.match(/<article[^>]*>[\s\S]*?<\/article>/g) ?? [];
   assert.equal(cards.length, 13);
+  const corta = cards.find((card) => card.includes("<h3>CortaFlow</h3>"));
+  assert.ok(corta);
+  assert.ok(corta.includes('id="cortaflow"'));
+  for (const fragment of ["", "#demonstracao", "#produto"]) {
+    assert.ok(corta.includes('href="https://cortaflow.com.br/' + fragment + '"'));
+  }
+  assert.ok(corta.includes('href="#pedido-corta"'));
+  assert.match(corta, /Ampliar CortaFlow em 4K e no celular/);
+  assert.ok(corta.includes("../previas/corta-fluxo.webp"));
+  assert.ok(corta.includes("../previas/corta-mini.webp"));
+  assert.ok(!corta.includes("../previas/corta-celular.webp"));
+  await readFile(new URL("previas/corta-fluxo-4k.webp", site));
+  const cortaPhone = await readFile(new URL("previas/corta-celular.webp", site));
+  assert.equal(cortaPhone.readUInt16LE(26) & 0x3fff, 780);
+  assert.equal(cortaPhone.readUInt16LE(28) & 0x3fff, 1620);
   const veloce = cards.find((card) => card.includes('href="https://veloce-motors-pi.vercel.app/"'));
   assert.ok(veloce);
   assert.match(veloce, /Visitar site/);
