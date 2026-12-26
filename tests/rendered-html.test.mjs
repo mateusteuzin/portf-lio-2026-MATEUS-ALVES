@@ -30,7 +30,19 @@ test("bio points to the portfolio, services and prefilled WhatsApp", async () =>
 test("gallery has a preview and a quote link for every entry", async () => {
   const page = await html("portfolio/");
   const cards = page.match(/<article[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(cards.length, 13);
+  assert.equal(cards.length, 15);
+  for (const [id, action] of [["dobra", "Montar teclado"], ["lambe", "Criar cartaz"]]) {
+    const card = cards.find((entry) => entry.includes('href="../' + id + '/"'));
+    assert.ok(card?.includes(action), id);
+    assert.ok(card.includes("../previas/" + id + "-mini.webp"));
+    const phone = await readFile(new URL("previas/" + id + "-celular.webp", site));
+    assert.equal(phone.readUInt16LE(26) & 0x3fff, 780);
+    assert.equal(phone.readUInt16LE(28) & 0x3fff, 1620);
+    assert.ok((await html(id + "/")).includes('src="site.js"'));
+    for (const file of ["style.css", "site.js", id === "dobra" ? "three.min.js" : "gravuras.js"]) {
+      await readFile(new URL(id + "/" + file, site));
+    }
+  }
   const corta = cards.find((card) => card.includes("<h3>CortaFlow</h3>"));
   assert.ok(corta);
   assert.ok(corta.includes('id="cortaflow"'));
@@ -128,7 +140,7 @@ test("4K images are 3840 by 2160 and have lightweight companions", async () => {
   const previews = new URL("previas/", site);
   const list = await readdir(previews);
   const photos = list.filter((s) => s.endsWith("-4k.webp"));
-  assert.equal(photos.length, 14);
+  assert.equal(photos.length, 16);
   for (const photo of photos) {
     const image = await readFile(new URL(photo, previews));
     assert.equal(image.toString("ascii", 12, 16), "VP8 ");

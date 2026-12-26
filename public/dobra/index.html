@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dobra 65 — Monte seu teclado</title>
+    <meta
+      name="description"
+      content="Gire um teclado mecânico 3D, personalize as cores e experimente os switches. Salve uma imagem ou compartilhe sua configuração."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="marca.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="marca.svg" alt="" />dobra</div>
+      <a href="../portfolio/"
+        >Portfólio
+        <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></svg
+      ></a>
+      <button id="share">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="m9 15 6-6m-3-2 2-2a4.3 4.3 0 0 1 6 6l-4 4M12 17l-2 2a4.3 4.3 0 0 1-6-6l4-4"
+          /></svg
+        >Copiar link
+      </button>
+    </header>
+    <main>
+      <section class="stage" aria-label="Visualização do teclado">
+        <div
+          id="model"
+          tabindex="0"
+          role="group"
+          aria-label="Teclado interativo. Arraste ou use as setas para girar. Clique ou digite para testar."
+        ></div>
+        <div class="top">
+          <button id="sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+              <path class="off" d="m16 10 5 5m0-5-5 5" /></svg
+            >Som
+          </button>
+          <button
+            id="reset"
+            title="Restaurar configuração"
+            aria-label="Restaurar configuração"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .4 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="bottom">
+          <div class="tip">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 12c0-6 18-6 18 0 0 3-5 5-11 5m3-3-3 3 3 3M12 3v8"
+              /></svg
+            ><span id="hint">Arraste para girar</span>
+          </div>
+          <div id="angles" aria-label="Ângulo do teclado">
+            <button data-view="0" aria-pressed="true">Perspectiva</button
+            ><button data-view="1" aria-pressed="false">Topo</button
+            ><button data-view="2" aria-pressed="false">Perfil</button>
+          </div>
+        </div>
+      </section>
+      <section class="config">
+        <div class="title">
+          <h1>Dobra 65</h1>
+          <p>Teclado mecânico de 68 teclas</p>
+        </div>
+        <div id="colors"></div>
+        <div class="block">
+          <h2>Switch</h2>
+          <div id="switches">
+            <button aria-pressed="true">Linear</button
+            ><button aria-pressed="false">Tátil</button
+            ><button aria-pressed="false">Clicky</button>
+          </div>
+          <p id="how" aria-live="polite"></p>
+        </div>
+        <button id="download">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          >Baixar imagem
+        </button>
+      </section>
+    </main>
+    <div id="message" role="status"></div>
+    <script type="module" src="site.js"></script>
+  </body>
+</html>

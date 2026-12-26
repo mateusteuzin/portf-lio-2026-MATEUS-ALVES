@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lambe — Oficina de cartazes</title>
+    <meta
+      name="description"
+      content="Um estúdio gráfico no navegador. Monte um cartaz, troque as tintas e exporte para impressão ou redes sociais."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="selo.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="logo"><img src="selo.svg" alt="" />lambe</div>
+      <button id="peek" aria-label="Voltar ao cartaz">
+        <canvas width="72" height="96"></canvas>
+      </button>
+      <nav aria-label="Histórico">
+        <button id="undo" title="Desfazer" aria-label="Desfazer" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="m9 5-6 6 6 6M3 11h11q7 0 7 8" />
+          </svg>
+        </button>
+        <button id="redo" title="Refazer" aria-label="Refazer" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="m15 5 6 6-6 6m6-6H10q-7 0-7 8" />
+          </svg>
+        </button>
+      </nav>
+      <a href="../portfolio/" aria-label="Portfólio" title="Portfólio"
+        ><span>Portfólio</span
+        ><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></svg
+      ></a>
+      <button id="export">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+        >Baixar PNG
+      </button>
+    </header>
+    <main>
+      <section class="paper" aria-label="Prévia">
+        <div class="sheet">
+          <canvas
+            id="poster"
+            width="1800"
+            height="2400"
+            role="img"
+            aria-label="Cartaz"
+          ></canvas>
+        </div>
+        <div id="size"></div>
+      </section>
+      <aside>
+        <h2>Gravuras</h2>
+        <div id="templates"></div>
+      </aside>
+      <section class="editor">
+        <h1>Editar cartaz</h1>
+        <label for="format">Formato</label>
+        <select id="format">
+          <option value="0">Cartaz (3 × 4)</option>
+          <option value="1">Feed (4 × 5)</option>
+          <option value="2">Story (9 × 16)</option>
+          <option value="3">Quadrado (1 × 1)</option>
+        </select>
+        <fieldset>
+          <legend>Texto</legend>
+          <label
+            >Título<input maxlength="22" id="title" autocomplete="off"
+          /></label>
+          <label
+            >Atrações<input maxlength="46" id="line" autocomplete="off"
+          /></label>
+          <label
+            >Data e hora<input maxlength="32" id="date" autocomplete="off"
+          /></label>
+          <label
+            >Local<input maxlength="46" id="place" autocomplete="off"
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Paleta</legend>
+          <div id="palettes"></div>
+        </fieldset>
+        <div class="actions">
+          <label class="check"
+            ><input type="checkbox" id="texture" />Textura de papel</label
+          >
+          <button id="shuffle" title="Sortear gravura e paleta">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"
+              /></svg
+            >Variar
+          </button>
+        </div>
+      </section>
+    </main>
+    <div role="status" id="status"></div>
+    <script type="module" src="site.js"></script>
+  </body>
+</html>

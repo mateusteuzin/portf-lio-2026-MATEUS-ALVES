@@ -8,6 +8,8 @@ Portfólio profissional de Mateus Alves, desenvolvedor web e analista de dados e
 
 ## Destaques
 
+- [Dobra 65](https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES/dobra/) permite girar o teclado, combinar cores, testar sons de switches, compartilhar a montagem e exportar um PNG. O modelo é gerado no navegador em Three.js, com uma vista 2D para dispositivos sem WebGL 2.
+- [Lambe](https://mateusteuzin.github.io/portf-lio-2026-MATEUS-ALVES/lambe/) combina três gravuras originais com cinco paletas e quatro formatos de exportação em PNG. O editor usa Canvas 2D, salva o último cartaz no navegador e mantém o histórico de edições durante a sessão.
 - Design responsivo para computador, tablet e celular
 - Projetos reais com prévias visuais e links externos
 - Filtros por serviço, galeria com zoom e capturas de tela em 4K

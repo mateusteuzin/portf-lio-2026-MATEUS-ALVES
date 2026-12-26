@@ -100,6 +100,38 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
+    id: "dobra",
+    name: "Dobra 65",
+    tag: "Configurador de produto em 3D",
+    url: "dobra/",
+    mobile: true,
+    action: "Montar teclado",
+    areas: ["lojas", "sistemas"],
+    description:
+      "Gire o teclado, combine as cores e teste as teclas com som. Salve uma imagem ou compartilhe o link da sua montagem.",
+    quote: {
+      site: "um configurador de produtos em 3D",
+      example: "Ex. Loja de acessórios personalizados",
+      features: ["Modelo 3D interativo", "Opções de acabamento", "Link compartilhável", "Exportação em PNG"],
+    },
+  },
+  {
+    id: "lambe",
+    name: "Lambe",
+    tag: "Estúdio de cartazes",
+    url: "lambe/",
+    mobile: true,
+    action: "Criar cartaz",
+    areas: ["sistemas", "ideia"],
+    description:
+      "Escolha uma gravura, edite o texto e combine as tintas. Baixe sua arte em PNG para imprimir ou postar nas redes.",
+    quote: {
+      site: "um editor de artes para eventos",
+      example: "Ex. Produtora cultural no Ceará",
+      features: ["Editor de texto", "Paletas e gravuras", "Histórico de edições", "Exportação em PNG"],
+    },
+  },
+  {
     id: "veloce",
     name: "Veloce",
     tag: "Concessionária de luxo · Demonstração",
